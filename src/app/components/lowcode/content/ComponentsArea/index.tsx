@@ -3,16 +3,33 @@ import "./index.css";
 import { Tabs } from "antd";
 import type { TabsProps } from "antd";
 import * as components from "../../componentList";
+import {
+  componentIconMap,
+  componentTextMap,
+} from "../../componentList/componentsPropsMap";
 
 export default function Index() {
+  const onDragStart = (name: string) => {
+    return () => {
+      window.nowCom = name;
+    };
+  };
+
   const renderComponent = () => {
     return (
-      <div>
+      <div className="componetGroup">
         {Object.keys(components).map((name) => {
+          const Icon = componentIconMap[name];
+          const text = componentTextMap[name];
           return (
-            <div draggable key={name} className="componentItem">
-              <div style={{ display: "inline-block" }}>
-                <span>{name}</span>
+            <div key={name} className="componentItem">
+              <div
+                onDragStart={onDragStart(name)}
+                draggable
+                style={{ display: "inline-block" }}
+              >
+                <Icon style={{ marginRight: "10px" }} />
+                <span>{text}</span>
               </div>
             </div>
           );

@@ -1,3 +1,4 @@
-export default function Index() {
-  return <div>Input</div>;
+export default function Index(props: any) {
+  const { style } = props;
+  return <div style={style}>Input</div>;
 }
