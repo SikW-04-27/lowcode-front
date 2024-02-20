@@ -4,7 +4,8 @@ import "./index.css";
 import * as components from "../../componentList";
 
 interface comType {
-  comName: string;
+  name: string;
+  id: string;
   style?: any;
 }
 
@@ -20,6 +21,7 @@ export default function Index() {
   const [comList, setComList] = useState<comType[]>([]);
   // 当前正在拖拽的组件
   const [dragCom, setDragCom] = useState<comType | null>(null);
+  const [selectId, setSelectId] = useState<string>("");
   const distance = useRef<Distance>({
     startLeft: void 0,
     startTop: void 0,
@@ -53,10 +55,13 @@ export default function Index() {
         top: distance.current.endTop + "px",
         zIndex: 100,
       };
+      let comId = `comId_${Date.now()}`;
       comList.push({
-        comName: window.nowCom,
+        name: window.nowCom,
         style,
+        id: comId,
       });
+      setSelectId(comId);
     }
     setComList([...comList]);
   };
@@ -80,6 +85,16 @@ export default function Index() {
     };
   };
 
+  const selectCom = (com: comType) => {
+    return () => {
+      setSelectId(com.id);
+      // 挂载在window上，后面会使用redux进行替换
+      window.renderCom = com;
+      window.comList = comList;
+      window.setComList = setComList;
+    };
+  };
+
   return (
     <div
       onDrop={onDrop}
@@ -88,10 +103,20 @@ export default function Index() {
       className="canvasArea"
     >
       {comList.map((com) => {
-        const Com = components[com.comName as keyof typeof components];
+        const Com = components[com.name as keyof typeof components];
         return (
-          <div draggable onDragStart={onDragStart(com)}>
-            <Com style={com.style} />
+          <div
+            key={com.id}
+            onClick={selectCom(com)}
+            draggable
+            onDragStart={onDragStart(com)}
+          >
+            <div
+              className={com.id === selectId ? "selectCom" : ""}
+              style={com.style}
+            >
+              <Com {...com} />
+            </div>
           </div>
         );
       })}

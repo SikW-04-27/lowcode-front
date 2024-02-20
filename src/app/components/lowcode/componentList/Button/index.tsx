@@ -1,9 +1,9 @@
 import { Button } from "antd";
 export default function Index(props: any) {
-  const { style } = props;
+  const { caption } = props;
   return (
-    <div style={style}>
-      <Button>按钮</Button>
+    <div>
+      <Button>{caption || "按钮"}</Button>
     </div>
   );
 }
