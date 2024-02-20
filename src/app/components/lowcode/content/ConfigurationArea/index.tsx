@@ -2,24 +2,44 @@
 import "./index.css";
 import { Input, Tabs } from "antd";
 import type { TabsProps } from "antd";
+import attributeMap from "../../componentList/attributeMap";
+import { useState } from "react";
+import AttributeInput from "./components/AttributeInput";
 
 export default function Index() {
   const getAttributePanel = () => {
+    const comName = window.renderCom?.name;
+    // 拿到组件对应的属性列表
+    const comAttributeList = attributeMap[comName] || [];
     return (
       <div>
-        <div className="attributeItem">
-          <label>按钮文字：</label>
-          <div className="attributeItemValue">
-            <Input onChange={changeComAttribute} />
-          </div>
-        </div>
+        {comAttributeList.map((item, index) => {
+          return (
+            <div key={index} className="attributeItem">
+              <label className="attributeLabel">{item.label}</label>
+              <div className="attributeItemValue">
+                <AttributeInput
+                  {...item}
+                  onChange={changeComAttribute(item.value)}
+                />
+              </div>
+            </div>
+          );
+        })}
       </div>
     );
   };
 
-  const changeComAttribute = (e: any) => {
-    window.renderCom.caption = e.target.value;
-    window.setComList([...window.comList]);
+  const changeComAttribute = (value: string) => {
+    return (e: any) => {
+      let attribute = e;
+      if (typeof e === "object") {
+        attribute = e.target.value;
+      }
+      console.log(value, attribute);
+      window.renderCom[value] = attribute;
+      window.setComList([...window.comList]);
+    };
   };
 
   const items: TabsProps["items"] = [
@@ -42,8 +62,10 @@ export default function Index() {
       children: "Content of Tab Pane 2",
     },
   ];
-
-  const onChange = () => {};
+  const [update, setUpdate] = useState({});
+  const onChange = (value: string) => {
+    setUpdate({ a: 123 });
+  };
 
   return (
     <div className="configurationArea">

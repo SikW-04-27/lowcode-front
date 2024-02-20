@@ -56,11 +56,16 @@ export default function Index() {
         zIndex: 100,
       };
       let comId = `comId_${Date.now()}`;
-      comList.push({
+      const com = {
         name: window.nowCom,
         style,
         id: comId,
-      });
+      };
+      comList.push(com);
+
+      window.renderCom = com;
+      window.comList = comList;
+      window.setComList = setComList;
       setSelectId(comId);
     }
     setComList([...comList]);

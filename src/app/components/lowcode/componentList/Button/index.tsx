@@ -1,9 +1,17 @@
 import { Button } from "antd";
 export default function Index(props: any) {
-  const { caption } = props;
+  const { caption, danger, disabled, ghost, shape, size } = props;
   return (
     <div>
-      <Button>{caption || "按钮"}</Button>
+      <Button
+        danger={danger}
+        disabled={disabled}
+        ghost={ghost}
+        shape={shape}
+        size={size}
+      >
+        {caption || "按钮"}
+      </Button>
     </div>
   );
 }
