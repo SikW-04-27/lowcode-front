@@ -1,7 +1,7 @@
 "use client";
 import "./index.css";
-import { Tabs } from "antd";
-import type { TabsProps } from "antd";
+import { Collapse, Tabs } from "antd";
+import type { CollapseProps, TabsProps } from "antd";
 import * as components from "../../componentList";
 import {
   componentIconMap,
@@ -17,10 +17,13 @@ export default function Index() {
     };
   };
 
-  const renderComponent = () => {
+  const renderComponent = (comTypeList: string[]) => {
+    const list = Object.keys(components).filter((item) =>
+      comTypeList.includes(item)
+    );
     return (
       <div className="componetGroup">
-        {Object.keys(components).map((name) => {
+        {list.map((name) => {
           const Icon = componentIconMap[name];
           const text = componentTextMap[name];
           return (
@@ -40,6 +43,26 @@ export default function Index() {
     );
   };
 
+  // 组件分类
+  const componentKinds: CollapseProps["items"] = [
+    {
+      key: "commonCom",
+      label: "通用组件",
+      children: renderComponent(["Button", "Icon"]),
+    },
+    {
+      key: "enterDataCom",
+      label: "数据录入组件",
+      children: renderComponent([
+        "Input",
+        "Checkbox",
+        "Radio",
+        "Rate",
+        "Switch",
+      ]),
+    },
+  ];
+
   const items: TabsProps["items"] = [
     {
       key: "component",
@@ -48,7 +71,13 @@ export default function Index() {
           组件
         </div>
       ),
-      children: renderComponent(),
+      children: (
+        <Collapse
+          className="comCollapse"
+          items={componentKinds}
+          defaultActiveKey={"enterDataCom"}
+        />
+      ),
     },
     {
       key: "data",
@@ -61,17 +90,9 @@ export default function Index() {
     },
   ];
 
-  const onChange = () => {};
-
   return (
     <div className="ComponentsArea">
-      <Tabs
-        defaultActiveKey="1"
-        items={items}
-        onChange={() => {
-          console.log(12);
-        }}
-      />
+      <Tabs defaultActiveKey="1" items={items} />
     </div>
   );
 }
