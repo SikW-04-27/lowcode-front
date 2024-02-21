@@ -4,6 +4,7 @@ import iconAttribute from "./Icon/attribute";
 import inputAttribute from "./Input/attribute";
 import radioAttribute from "./Radio/attribute";
 import rateAttribute from "./Rate/attribute";
+import switchAttribute from "./Switch/attribute";
 import { ComAttribute } from "./commonType";
 
 interface AttributeMap {
@@ -17,6 +18,7 @@ const attributeMap: AttributeMap = {
   Checkbox: checkboxAttribute,
   Radio: radioAttribute,
   Rate: rateAttribute,
+  Switch: switchAttribute,
 };
 
 export default attributeMap;
