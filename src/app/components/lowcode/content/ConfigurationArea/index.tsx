@@ -10,6 +10,7 @@ import { lowcodeAction } from "@/store/actionType";
 import { comType } from "@/common/type";
 import store from "@/store";
 import searchComFromComList from "@/common/searchComFromComList";
+import styleMap from "../../componentList/styleMap";
 
 export default function Index() {
   const { curSelectComId, comList } = useDispatch();
@@ -47,6 +48,29 @@ export default function Index() {
     );
   };
 
+  const getStylePanel = () => {
+    const comType = curSelectCom?.name || "";
+    const styleList = styleMap[comType] || [];
+    return (
+      <div>
+        {styleList.map((item, index) => {
+          return (
+            <div key={index} className="attributeItem">
+              <label className="attributeLabel">{item.label}</label>
+              <div className="attributeItemValue">
+                <AttributeInput
+                  curSelectCom={curSelectCom}
+                  {...item}
+                  onChange={changeComStyle(item.value)}
+                />
+              </div>
+            </div>
+          );
+        })}
+      </div>
+    );
+  };
+
   const changeComAttribute = (value: string) => {
     return (e: any) => {
       let attribute = e;
@@ -57,6 +81,31 @@ export default function Index() {
         throw new Error("找不到选中的元素");
       }
       curSelectCom[value] = attribute;
+      dispatch({ type: lowcodeAction.updateComList, value: comListTarget });
+    };
+  };
+
+  const changeComStyle = (value: string) => {
+    return (e: any) => {
+      let attribute = e;
+      if (typeof e === "object") {
+        if (["color", "backgroundColor", "borderColor"].includes(value)) {
+          attribute = e.toHexString();
+        } else {
+          attribute = e.target.value;
+        }
+      }
+
+      if (["width", "height", "borderWidth"].includes(value)) {
+        attribute += "px";
+      }
+      if (!curSelectCom) {
+        throw new Error("找不到选中的元素");
+      }
+      if (!curSelectCom.configStyle) {
+        curSelectCom.configStyle = {};
+      }
+      curSelectCom.configStyle[value] = attribute;
       dispatch({ type: lowcodeAction.updateComList, value: comListTarget });
     };
   };
@@ -78,7 +127,7 @@ export default function Index() {
           样式
         </div>
       ),
-      children: "Content of Tab Pane 2",
+      children: getStylePanel(),
     },
   ];
   const [update, setUpdate] = useState({});

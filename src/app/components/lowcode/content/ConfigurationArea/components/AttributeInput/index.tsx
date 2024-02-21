@@ -1,4 +1,4 @@
-import { Input, Switch, Select, Button } from "antd";
+import { Input, Switch, Select, Button, ColorPicker } from "antd";
 import { useState } from "react";
 import SelectIcon from "@/app/components/modal/SelectIcon";
 
@@ -44,8 +44,11 @@ export default function Index(props: any) {
       case "number": {
         return (
           <Input
-            type="number"
-            value={curSelectCom[value] || ""}
+            value={
+              curSelectCom[value] ||
+              parseInt(curSelectCom?.configStyle?.[value] || "") ||
+              "0"
+            }
             style={{ width: "120px" }}
             defaultValue={defaultValue}
             onChange={onChange}
@@ -58,6 +61,18 @@ export default function Index(props: any) {
           <Button onClick={() => setShowModal(true)} style={{ width: "120px" }}>
             {label}
           </Button>
+        );
+      }
+
+      case "color": {
+        return (
+          <ColorPicker
+            showText
+            value={curSelectCom?.configStyle?.[value] || ""}
+            style={{ width: "120px" }}
+            defaultValue={defaultValue}
+            onChangeComplete={onChange}
+          />
         );
       }
     }

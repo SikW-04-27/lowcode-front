@@ -3,5 +3,6 @@ export interface comType {
   id: string;
   style?: any;
   children?: comType[];
+  configStyle?: any; // 用户在配置面板配置的样式
   [props: string]: any;
 }
