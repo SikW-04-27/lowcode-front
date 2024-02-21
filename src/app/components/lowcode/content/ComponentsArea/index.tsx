@@ -7,11 +7,13 @@ import {
   componentIconMap,
   componentTextMap,
 } from "../../componentList/componentsPropsMap";
+import store from "@/store";
+import { lowcodeAction } from "@/store/actionType";
 
 export default function Index() {
   const onDragStart = (name: string) => {
     return () => {
-      window.nowCom = name;
+      store.dispatch({ type: lowcodeAction.updateCurCom, value: name });
     };
   };
 

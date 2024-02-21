@@ -5,12 +5,25 @@ import type { TabsProps } from "antd";
 import attributeMap from "../../componentList/attributeMap";
 import { useState } from "react";
 import AttributeInput from "./components/AttributeInput";
+import useDispatch from "@/store/useDispatch";
+import { lowcodeAction } from "@/store/actionType";
+import { comType } from "@/common/type";
+import store from "@/store";
 
 export default function Index() {
+  const { curSelectComId, comList } = useDispatch();
+  const comListTarget: comType[] = JSON.parse(JSON.stringify(comList));
+  const dispatch = store.dispatch;
+
+  // TODO：需要优化，每次都在comList中查找消耗性能
+  const curSelectCom = comListTarget.find((item) => item.id === curSelectComId);
   const getAttributePanel = () => {
-    const comName = window.renderCom?.name;
+    if (!curSelectCom) {
+      console.log("warning: 在组件列表中找不到该选择元素");
+      return <></>;
+    }
     // 拿到组件对应的属性列表
-    const comAttributeList = attributeMap[comName] || [];
+    const comAttributeList = attributeMap[curSelectCom.name] || [];
     return (
       <div>
         {comAttributeList.map((item, index) => {
@@ -19,6 +32,7 @@ export default function Index() {
               <label className="attributeLabel">{item.label}</label>
               <div className="attributeItemValue">
                 <AttributeInput
+                  curSelectCom={curSelectCom}
                   {...item}
                   onChange={changeComAttribute(item.value)}
                 />
@@ -36,9 +50,11 @@ export default function Index() {
       if (typeof e === "object") {
         attribute = e.target.value;
       }
-      console.log(value, attribute);
-      window.renderCom[value] = attribute;
-      window.setComList([...window.comList]);
+      if (!curSelectCom) {
+        throw new Error("找不到选中的元素");
+      }
+      curSelectCom[value] = attribute;
+      dispatch({ type: lowcodeAction.updateComList, value: comListTarget });
     };
   };
 

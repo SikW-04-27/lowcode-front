@@ -2,12 +2,10 @@
 import { useRef, useState } from "react";
 import "./index.css";
 import * as components from "../../componentList";
-
-interface comType {
-  name: string;
-  id: string;
-  style?: any;
-}
+import useDispatch from "@/store/useDispatch";
+import store from "@/store";
+import { comType } from "@/common/type";
+import { lowcodeAction } from "@/store/actionType";
 
 interface Distance {
   startLeft: number | undefined;
@@ -17,11 +15,13 @@ interface Distance {
 }
 
 export default function Index() {
-  // 画布上的组件列表
-  const [comList, setComList] = useState<comType[]>([]);
+  const dispatch = store.dispatch;
   // 当前正在拖拽的组件
-  const [dragCom, setDragCom] = useState<comType | null>(null);
+  const [dragComId, setDragComId] = useState<string>("");
   const [selectId, setSelectId] = useState<string>("");
+
+  const { curCom, comList } = useDispatch();
+  const comListTarget: comType[] = JSON.parse(JSON.stringify(comList));
   const distance = useRef<Distance>({
     startLeft: void 0,
     startTop: void 0,
@@ -34,8 +34,14 @@ export default function Index() {
     distance.current.endLeft = e.clientX;
     distance.current.endTop = e.clientY;
     let style: any;
-    if (window.nowCom === "renderCom" && dragCom && dragCom.style) {
+    if (dragComId) {
       // 拖拽画布上现有的组件
+      const dragCom = comListTarget.find(
+        (item: comType) => item.id === dragComId
+      );
+      if (!dragCom) {
+        throw new Error("在comList中找不到正在拖拽元素的id");
+      }
       dragCom.style = {
         ...dragCom.style,
         left:
@@ -47,8 +53,15 @@ export default function Index() {
           (e.clientY - (distance.current.startTop || 0)) +
           "px",
       };
+      // 拖拽完清空正在拖拽的id
+      setDragComId("");
+      dispatch({ type: lowcodeAction.updateSelectComId, value: dragComId });
     } else {
       // 拖拽一个新的组件
+      if (!curCom) {
+        console.log("没有拖拽组件列表中的组件");
+        return;
+      }
       style = {
         position: "absolute",
         left: distance.current.endLeft + "px",
@@ -57,18 +70,16 @@ export default function Index() {
       };
       let comId = `comId_${Date.now()}`;
       const com = {
-        name: window.nowCom,
+        name: curCom,
         style,
         id: comId,
       };
-      comList.push(com);
+      comListTarget.push(com);
 
-      window.renderCom = com;
-      window.comList = comList;
-      window.setComList = setComList;
       setSelectId(comId);
+      dispatch({ type: lowcodeAction.updateSelectComId, value: comId });
     }
-    setComList([...comList]);
+    dispatch({ type: lowcodeAction.updateComList, value: comListTarget });
   };
 
   const onDragEnter = (e: any) => {
@@ -82,8 +93,7 @@ export default function Index() {
   // 拖拽开始（画布上现有的组件）
   const onDragStart = (com: comType) => {
     return (e: any) => {
-      window.nowCom = "renderCom";
-      setDragCom(com);
+      setDragComId(com.id);
       // 记录开始位置
       distance.current.startLeft = e.clientX;
       distance.current.startTop = e.clientY;
@@ -93,10 +103,7 @@ export default function Index() {
   const selectCom = (com: comType) => {
     return () => {
       setSelectId(com.id);
-      // 挂载在window上，后面会使用redux进行替换
-      window.renderCom = com;
-      window.comList = comList;
-      window.setComList = setComList;
+      dispatch({ type: lowcodeAction.updateSelectComId, value: com.id });
     };
   };
 
@@ -107,7 +114,7 @@ export default function Index() {
       onDragEnter={onDragEnter}
       className="canvasArea"
     >
-      {comList.map((com) => {
+      {comListTarget.map((com) => {
         const Com = components[com.name as keyof typeof components];
         return (
           <div
