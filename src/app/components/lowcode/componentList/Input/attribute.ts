@@ -2,6 +2,11 @@ import { ComAttribute } from "../commonType";
 
 const inputAttribute: ComAttribute[] = [
   {
+    label: "标签",
+    value: "label",
+    type: "input",
+  },
+  {
     label: "设置输入框默认内容",
     value: "placeholder",
     type: "input",

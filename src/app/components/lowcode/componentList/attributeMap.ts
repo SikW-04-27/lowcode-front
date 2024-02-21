@@ -1,5 +1,6 @@
 import buttonAttribute from "./Button/attribute";
 import checkboxAttribute from "./Checkbox/attribute";
+import formAttribute from "./Form/attribute";
 import iconAttribute from "./Icon/attribute";
 import inputAttribute from "./Input/attribute";
 import radioAttribute from "./Radio/attribute";
@@ -19,6 +20,7 @@ const attributeMap: AttributeMap = {
   Radio: radioAttribute,
   Rate: rateAttribute,
   Switch: switchAttribute,
+  Form: formAttribute,
 };
 
 export default attributeMap;

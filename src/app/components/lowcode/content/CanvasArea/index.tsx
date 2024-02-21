@@ -6,6 +6,7 @@ import useDispatch from "@/store/useDispatch";
 import store from "@/store";
 import { comType } from "@/common/type";
 import { lowcodeAction } from "@/store/actionType";
+import searchComFromComList from "@/common/searchComFromComList";
 
 interface Distance {
   startLeft: number | undefined;
@@ -36,9 +37,7 @@ export default function Index() {
     let style: any;
     if (dragComId) {
       // 拖拽画布上现有的组件
-      const dragCom = comListTarget.find(
-        (item: comType) => item.id === dragComId
-      );
+      const dragCom = searchComFromComList(comListTarget, dragComId);
       if (!dragCom) {
         throw new Error("在comList中找不到正在拖拽元素的id");
       }
@@ -82,6 +81,44 @@ export default function Index() {
     dispatch({ type: lowcodeAction.updateComList, value: comListTarget });
   };
 
+  const onDropContainer = (com: comType) => {
+    return (e: any) => {
+      const dragCom = searchComFromComList(comListTarget, dragComId);
+      if (com.name === "Form") {
+        if (dragCom && dragCom !== com) {
+          const index = comListTarget.findIndex(
+            (item) => item.id === dragCom?.id
+          );
+          if (index > -1) {
+            comListTarget.splice(index, 1);
+          }
+          if (!com.children) {
+            com.children = [];
+          }
+          delete dragCom.style;
+          com.children.push(dragCom);
+          dispatch({ type: "updateComList", value: comListTarget });
+          e.stopPropagation();
+          setDragComId("");
+          return;
+        } else if (dragCom) {
+          return;
+        }
+        let comId = `comId_${Date.now()}`;
+        const comNode = {
+          name: curCom as string,
+          id: comId,
+        };
+        if (!com.children) {
+          com.children = [];
+        }
+        com.children.push(comNode);
+        dispatch({ type: "updateComList", value: comListTarget });
+        e.stopPropagation();
+      }
+    };
+  };
+
   const onDragEnter = (e: any) => {
     e.preventDefault();
   };
@@ -101,10 +138,33 @@ export default function Index() {
   };
 
   const selectCom = (com: comType) => {
-    return () => {
+    return (e: any) => {
+      e.stopPropagation();
       setSelectId(com.id);
+      console.log(com);
       dispatch({ type: lowcodeAction.updateSelectComId, value: com.id });
     };
+  };
+
+  const getRenderTargetCom = (com: comType) => {
+    const Com = components[com.name as keyof typeof components];
+    return (
+      <div onDrop={onDropContainer(com)} key={com.id} onClick={selectCom(com)}>
+        <div
+          draggable
+          onDragStart={onDragStart(com)}
+          className={com.id === selectId ? "selectCom" : ""}
+          style={com.style}
+        >
+          <Com {...com}>
+            {com.children &&
+              com.children.map((item) => {
+                return getRenderTargetCom(item);
+              })}
+          </Com>
+        </div>
+      </div>
+    );
   };
 
   return (
@@ -115,22 +175,7 @@ export default function Index() {
       className="canvasArea"
     >
       {comListTarget.map((com) => {
-        const Com = components[com.name as keyof typeof components];
-        return (
-          <div
-            key={com.id}
-            onClick={selectCom(com)}
-            draggable
-            onDragStart={onDragStart(com)}
-          >
-            <div
-              className={com.id === selectId ? "selectCom" : ""}
-              style={com.style}
-            >
-              <Com {...com} />
-            </div>
-          </div>
-        );
+        return getRenderTargetCom(com);
       })}
     </div>
   );

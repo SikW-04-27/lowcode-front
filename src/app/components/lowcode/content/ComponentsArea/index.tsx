@@ -59,6 +59,7 @@ export default function Index() {
         "Radio",
         "Rate",
         "Switch",
+        "Form",
       ]),
     },
   ];

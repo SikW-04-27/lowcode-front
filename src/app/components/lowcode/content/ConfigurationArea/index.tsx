@@ -9,6 +9,7 @@ import useDispatch from "@/store/useDispatch";
 import { lowcodeAction } from "@/store/actionType";
 import { comType } from "@/common/type";
 import store from "@/store";
+import searchComFromComList from "@/common/searchComFromComList";
 
 export default function Index() {
   const { curSelectComId, comList } = useDispatch();
@@ -16,7 +17,9 @@ export default function Index() {
   const dispatch = store.dispatch;
 
   // TODO：需要优化，每次都在comList中查找消耗性能
-  const curSelectCom = comListTarget.find((item) => item.id === curSelectComId);
+  const curSelectCom = curSelectComId
+    ? searchComFromComList(comListTarget, curSelectComId)
+    : undefined;
   const getAttributePanel = () => {
     if (!curSelectCom) {
       console.log("warning: 在组件列表中找不到该选择元素");
