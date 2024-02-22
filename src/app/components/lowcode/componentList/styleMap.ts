@@ -1,3 +1,4 @@
+import alertStyle from "./Alert/style";
 import buttonStyle from "./Button/style";
 import cardStyle from "./Card/style";
 import floatButtonStyle from "./FloatButton/style";
@@ -17,6 +18,7 @@ const styleMap: StyleMap = {
   Input: inputStyle,
   Card: cardStyle,
   FloatButton: floatButtonStyle,
+  Alert: alertStyle,
 };
 
 export default styleMap;

@@ -1,3 +1,4 @@
+import alertAttribute from "./Alert/attribute";
 import buttonAttribute from "./Button/attribute";
 import cardAttribute from "./Card/attribute";
 import checkboxAttribute from "./Checkbox/attribute";
@@ -25,6 +26,7 @@ const attributeMap: AttributeMap = {
   Form: formAttribute,
   Card: cardAttribute,
   FloatButton: floatButtonAttribute,
+  Alert: alertAttribute,
 };
 
 export default attributeMap;

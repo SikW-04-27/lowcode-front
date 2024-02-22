@@ -8,6 +8,7 @@ import Switch from "./Switch";
 import Form from "./Form";
 import Card from "./Card";
 import FloatButton from "./FloatButton";
+import Alert from "./Alert";
 
 export {
   Input,
@@ -20,4 +21,5 @@ export {
   Form,
   Card,
   FloatButton,
+  Alert,
 };

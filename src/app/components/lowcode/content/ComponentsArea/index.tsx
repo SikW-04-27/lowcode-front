@@ -70,6 +70,11 @@ export default function Index() {
         "Card",
       ]),
     },
+    {
+      key: "feedbackCom",
+      label: "反馈组件",
+      children: renderComponent(["Alert"]),
+    },
   ];
 
   const dropItems = [
