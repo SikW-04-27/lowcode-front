@@ -1,5 +1,6 @@
 import buttonStyle from "./Button/style";
 import cardStyle from "./Card/style";
+import floatButtonStyle from "./FloatButton/style";
 import formStyle from "./Form/style";
 import iconStyle from "./Icon/style";
 import inputStyle from "./Input/style";
@@ -15,6 +16,7 @@ const styleMap: StyleMap = {
   Icon: iconStyle,
   Input: inputStyle,
   Card: cardStyle,
+  FloatButton: floatButtonStyle,
 };
 
 export default styleMap;

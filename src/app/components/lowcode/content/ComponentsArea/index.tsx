@@ -55,7 +55,7 @@ export default function Index() {
     {
       key: "commonCom",
       label: "通用组件",
-      children: renderComponent(["Button", "Icon"]),
+      children: renderComponent(["Button", "Icon", "FloatButton"]),
     },
     {
       key: "enterDataCom",
