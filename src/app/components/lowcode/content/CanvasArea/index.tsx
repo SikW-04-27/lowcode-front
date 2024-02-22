@@ -84,7 +84,7 @@ export default function Index() {
   const onDropContainer = (com: comType) => {
     return (e: any) => {
       const dragCom = searchComFromComList(comListTarget, dragComId);
-      if (com.name === "Form") {
+      if (com.name === "Form" || com.name === "Card") {
         if (dragCom && dragCom !== com) {
           const index = comListTarget.findIndex(
             (item) => item.id === dragCom?.id

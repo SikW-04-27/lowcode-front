@@ -6,5 +6,6 @@ import Radio from "./Radio";
 import Rate from "./Rate";
 import Switch from "./Switch";
 import Form from "./Form";
+import Card from "./Card";
 
-export { Input, Button, Icon, Checkbox, Radio, Rate, Switch, Form };
+export { Input, Button, Icon, Checkbox, Radio, Rate, Switch, Form, Card };

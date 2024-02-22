@@ -60,6 +60,7 @@ export default function Index() {
         "Rate",
         "Switch",
         "Form",
+        "Card",
       ]),
     },
   ];

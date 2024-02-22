@@ -1,4 +1,5 @@
 import buttonAttribute from "./Button/attribute";
+import cardAttribute from "./Card/attribute";
 import checkboxAttribute from "./Checkbox/attribute";
 import formAttribute from "./Form/attribute";
 import iconAttribute from "./Icon/attribute";
@@ -21,6 +22,7 @@ const attributeMap: AttributeMap = {
   Rate: rateAttribute,
   Switch: switchAttribute,
   Form: formAttribute,
+  Card: cardAttribute,
 };
 
 export default attributeMap;
