@@ -14,3 +14,7 @@ export interface ComStyle {
   defaultValue?: string;
   modalType?: string;
 }
+
+export interface ComponentCommonProps {
+  configStyle?: any;
+}

@@ -96,7 +96,7 @@ export default function Index() {
         }
       }
 
-      if (["width", "height", "borderWidth"].includes(value)) {
+      if (["width", "height", "borderWidth", "fontSize"].includes(value)) {
         attribute += "px";
       }
       if (!curSelectCom) {

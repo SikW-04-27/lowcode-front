@@ -1,9 +1,16 @@
-export default function Index(props: any) {
-  const { rotate, spin, type } = props;
+import { ComponentCommonProps } from "../commonType";
+
+interface propsType extends ComponentCommonProps {
+  rotate?: string;
+  spin?: boolean;
+  type?: string;
+}
+export default function Index(props: propsType) {
+  const { rotate, spin, type, configStyle } = props;
   const IconComponent = require("@ant-design/icons")[type || "HomeOutlined"];
   return (
     <div>
-      <IconComponent rotate={rotate} spin={spin} />
+      <IconComponent style={{ ...configStyle }} rotate={rotate} spin={spin} />
     </div>
   );
 }
