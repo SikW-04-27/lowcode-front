@@ -11,6 +11,7 @@ import { comType } from "@/common/type";
 import store from "@/store";
 import searchComFromComList from "@/common/searchComFromComList";
 import styleMap from "../../componentList/styleMap";
+import CheckComponentDSL from "./components/CheckComponentDSL";
 
 export default function Index() {
   const { curSelectComId, comList } = useDispatch();
@@ -30,6 +31,10 @@ export default function Index() {
     const comAttributeList = attributeMap[curSelectCom.name] || [];
     return (
       <div>
+        <div className="attributeItem">
+          <CheckComponentDSL />
+        </div>
+
         {comAttributeList.map((item, index) => {
           return (
             <div key={index} className="attributeItem">
