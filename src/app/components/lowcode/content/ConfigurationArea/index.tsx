@@ -80,7 +80,7 @@ export default function Index() {
     return (e: any) => {
       let attribute = e;
       if (typeof e === "object") {
-        if (["strokeColor"].includes(value)) {
+        if (["strokeColor", "tagColor"].includes(value)) {
           attribute = e.toHexString();
         } else {
           attribute = e.target.value;

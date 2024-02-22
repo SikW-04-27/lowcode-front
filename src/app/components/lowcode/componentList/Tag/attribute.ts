@@ -1,0 +1,21 @@
+import { ComAttribute } from "../commonType";
+
+const tagAttribute: ComAttribute[] = [
+  {
+    label: "设置标题",
+    value: "caption",
+    type: "input",
+  },
+  {
+    label: "标签颜色",
+    value: "tagColor",
+    type: "color",
+  },
+  {
+    label: "是否有边框",
+    value: "bordered",
+    type: "switch",
+  },
+];
+
+export default tagAttribute;

@@ -10,6 +10,7 @@ import progressAttribute from "./Progress/attribute";
 import radioAttribute from "./Radio/attribute";
 import rateAttribute from "./Rate/attribute";
 import switchAttribute from "./Switch/attribute";
+import tagAttribute from "./Tag/attribute";
 import { ComAttribute } from "./commonType";
 
 interface AttributeMap {
@@ -29,6 +30,7 @@ const attributeMap: AttributeMap = {
   FloatButton: floatButtonAttribute,
   Alert: alertAttribute,
   Progress: progressAttribute,
+  Tag: tagAttribute,
 };
 
 export default attributeMap;

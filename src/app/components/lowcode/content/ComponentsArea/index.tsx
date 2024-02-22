@@ -68,6 +68,7 @@ export default function Index() {
         "Switch",
         "Form",
         "Card",
+        "Tag",
       ]),
     },
     {

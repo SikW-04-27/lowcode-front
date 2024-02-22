@@ -10,6 +10,7 @@ import Card from "./Card";
 import FloatButton from "./FloatButton";
 import Alert from "./Alert";
 import Progress from "./Progress";
+import Tag from "./Tag";
 
 export {
   Input,
@@ -24,4 +25,5 @@ export {
   FloatButton,
   Alert,
   Progress,
+  Tag,
 };
