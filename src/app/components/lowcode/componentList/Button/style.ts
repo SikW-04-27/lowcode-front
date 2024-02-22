@@ -16,6 +16,11 @@ const buttonStyle: ComStyle[] = [
     type: "color",
   },
   {
+    label: "字体大小",
+    value: "fontSize",
+    type: "number",
+  },
+  {
     label: "背景颜色",
     value: "backgroundColor",
     type: "color",

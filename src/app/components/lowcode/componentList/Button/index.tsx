@@ -1,5 +1,14 @@
 import { Button } from "antd";
-export default function Index(props: any) {
+import { ComponentCommonProps } from "../commonType";
+interface PropsType extends ComponentCommonProps {
+  caption: string;
+  danger: boolean;
+  disabled: boolean;
+  ghost: boolean;
+  shape: "default" | "circle" | "round";
+  size: "large" | "middle" | "small";
+}
+export default function Index(props: PropsType) {
   const { caption, danger, disabled, ghost, shape, size, configStyle } = props;
   return (
     <div>
