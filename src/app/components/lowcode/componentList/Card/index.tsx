@@ -1,5 +1,5 @@
 import { Card } from "antd";
-import { ComponentCommonProps, SizeType } from "../commonType";
+import { ComponentCommonProps } from "../commonType";
 
 interface PropsType extends ComponentCommonProps {
   children?: any;

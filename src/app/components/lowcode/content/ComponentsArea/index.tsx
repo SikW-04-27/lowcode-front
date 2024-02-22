@@ -1,6 +1,6 @@
 "use client";
 import "./index.css";
-import { Collapse, Tabs } from "antd";
+import { Collapse, Dropdown, Tabs, Tree } from "antd";
 import type { CollapseProps, TabsProps } from "antd";
 import * as components from "../../componentList";
 import {
@@ -9,8 +9,15 @@ import {
 } from "../../componentList/componentsPropsMap";
 import store from "@/store";
 import { lowcodeAction } from "@/store/actionType";
+import useDispatch from "@/store/useDispatch";
+import { comType } from "@/common/type";
+import { useState } from "react";
+import DSLPanel from "@/app/components/modal/DSLPanel";
 
 export default function Index() {
+  const { comList } = useDispatch();
+  const [showDSL, setShowDSL] = useState(false);
+  const [selectComId, setSelectComId] = useState("");
   const onDragStart = (name: string) => {
     return () => {
       store.dispatch({ type: lowcodeAction.updateCurCom, value: name });
@@ -65,6 +72,63 @@ export default function Index() {
     },
   ];
 
+  const dropItems = [
+    {
+      label: "查看DSL",
+      key: "showDSL",
+    },
+    {
+      label: "删除该组件",
+      key: "deleteCom",
+    },
+  ];
+
+  const menuOnClick = (comId: string) => {
+    return (menuItem: any) => {
+      if (menuItem.key === "showDSL") {
+        // 展示协议的弹窗
+        setShowDSL(true);
+        setSelectComId(comId);
+      }
+    };
+  };
+
+  const getTreeList = () => {
+    const comListTarget = JSON.parse(JSON.stringify(comList));
+
+    const getDslRenderTree = (arr: comType[]) => {
+      return arr.map((item) => {
+        const node: any = {
+          title: (
+            <div>
+              <Dropdown
+                menu={{ onClick: menuOnClick(item.id), items: dropItems }}
+                trigger={["contextMenu"]}
+              >
+                <span>{`${item.name}_${item.id.slice(6)}`}</span>
+              </Dropdown>
+            </div>
+          ),
+          key: item.id,
+        };
+        if (item.children) {
+          node.children = getDslRenderTree(item.children);
+        }
+        return node;
+      });
+    };
+
+    const treeData = [
+      {
+        title: "组件协议",
+        key: "dslRenderTree",
+        children: getDslRenderTree(comListTarget),
+      },
+    ];
+
+    return <Tree className="leftList" showLine={true} treeData={treeData} />;
+  };
+
   const items: TabsProps["items"] = [
     {
       key: "component",
@@ -85,16 +149,21 @@ export default function Index() {
       key: "data",
       label: (
         <div style={{ fontSize: "18px", width: "100px", textAlign: "center" }}>
-          组件
+          数据
         </div>
       ),
-      children: "Content of Tab Pane 2",
+      children: getTreeList(),
     },
   ];
 
   return (
     <div className="ComponentsArea">
       <Tabs defaultActiveKey="1" items={items} />
+      <DSLPanel
+        showDSL={showDSL}
+        setShowDSL={setShowDSL}
+        selectComId={selectComId}
+      />
     </div>
   );
 }
