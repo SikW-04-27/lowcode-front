@@ -1,6 +1,15 @@
 import { Input } from "antd";
-export default function Index(props: any) {
-  const { disabled, size, maxLength, showCount, placeholder } = props;
+import { ComponentCommonProps } from "../commonType";
+interface PropsType extends ComponentCommonProps {
+  disabled: boolean;
+  size: "large" | "middle" | "small";
+  maxLength: number;
+  showCount: boolean;
+  placeholder: string;
+}
+export default function Index(props: PropsType) {
+  const { disabled, size, maxLength, showCount, placeholder, configStyle } =
+    props;
   return (
     <div>
       <Input
@@ -9,6 +18,7 @@ export default function Index(props: any) {
         maxLength={maxLength}
         showCount={showCount}
         placeholder={placeholder}
+        style={{ ...configStyle }}
       />
     </div>
   );

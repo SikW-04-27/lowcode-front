@@ -1,6 +1,7 @@
 import buttonStyle from "./Button/style";
 import formStyle from "./Form/style";
 import iconStyle from "./Icon/style";
+import inputStyle from "./Input/style";
 import { ComStyle } from "./commonType";
 
 interface StyleMap {
@@ -11,6 +12,7 @@ const styleMap: StyleMap = {
   Button: buttonStyle,
   Form: formStyle,
   Icon: iconStyle,
+  Input: inputStyle,
 };
 
 export default styleMap;
