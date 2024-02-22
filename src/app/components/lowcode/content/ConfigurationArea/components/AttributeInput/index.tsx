@@ -68,7 +68,11 @@ export default function Index(props: any) {
         return (
           <ColorPicker
             showText
-            value={curSelectCom?.configStyle?.[value] || "#000000"}
+            value={
+              curSelectCom?.configStyle?.[value] ||
+              curSelectCom[value] ||
+              "#000000"
+            }
             style={{ width: "120px" }}
             defaultValue={defaultValue}
             onChangeComplete={onChange}

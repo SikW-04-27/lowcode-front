@@ -5,6 +5,7 @@ import floatButtonStyle from "./FloatButton/style";
 import formStyle from "./Form/style";
 import iconStyle from "./Icon/style";
 import inputStyle from "./Input/style";
+import progressStyle from "./Progress/style";
 import { ComStyle } from "./commonType";
 
 interface StyleMap {
@@ -19,6 +20,7 @@ const styleMap: StyleMap = {
   Card: cardStyle,
   FloatButton: floatButtonStyle,
   Alert: alertStyle,
+  Progress: progressStyle,
 };
 
 export default styleMap;

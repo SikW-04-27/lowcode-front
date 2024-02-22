@@ -9,6 +9,7 @@ import Form from "./Form";
 import Card from "./Card";
 import FloatButton from "./FloatButton";
 import Alert from "./Alert";
+import Progress from "./Progress";
 
 export {
   Input,
@@ -22,4 +23,5 @@ export {
   Card,
   FloatButton,
   Alert,
+  Progress,
 };

@@ -80,7 +80,11 @@ export default function Index() {
     return (e: any) => {
       let attribute = e;
       if (typeof e === "object") {
-        attribute = e.target.value;
+        if (["strokeColor"].includes(value)) {
+          attribute = e.toHexString();
+        } else {
+          attribute = e.target.value;
+        }
       }
       if (!curSelectCom) {
         throw new Error("找不到选中的元素");

@@ -73,7 +73,7 @@ export default function Index() {
     {
       key: "feedbackCom",
       label: "反馈组件",
-      children: renderComponent(["Alert"]),
+      children: renderComponent(["Alert", "Progress"]),
     },
   ];
 

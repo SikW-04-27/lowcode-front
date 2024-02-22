@@ -6,6 +6,7 @@ import floatButtonAttribute from "./FloatButton/attribute";
 import formAttribute from "./Form/attribute";
 import iconAttribute from "./Icon/attribute";
 import inputAttribute from "./Input/attribute";
+import progressAttribute from "./Progress/attribute";
 import radioAttribute from "./Radio/attribute";
 import rateAttribute from "./Rate/attribute";
 import switchAttribute from "./Switch/attribute";
@@ -27,6 +28,7 @@ const attributeMap: AttributeMap = {
   Card: cardAttribute,
   FloatButton: floatButtonAttribute,
   Alert: alertAttribute,
+  Progress: progressAttribute,
 };
 
 export default attributeMap;
