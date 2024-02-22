@@ -58,6 +58,11 @@ export default function Index() {
       children: renderComponent(["Button", "Icon", "FloatButton"]),
     },
     {
+      key: "containerCom",
+      label: "容器组件",
+      children: renderComponent(["Form", "Card"]),
+    },
+    {
       key: "enterDataCom",
       label: "数据录入组件",
       children: renderComponent([
@@ -66,8 +71,6 @@ export default function Index() {
         "Radio",
         "Rate",
         "Switch",
-        "Form",
-        "Card",
         "Tag",
       ]),
     },

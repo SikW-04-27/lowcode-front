@@ -1,5 +1,5 @@
 .canvasArea {
-  width: 100%;
+  flex: 1;
   height: 100vh;
 }
 .selectCom {

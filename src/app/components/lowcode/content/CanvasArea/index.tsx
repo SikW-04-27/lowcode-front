@@ -7,6 +7,7 @@ import store from "@/store";
 import { comType } from "@/common/type";
 import { lowcodeAction } from "@/store/actionType";
 import searchComFromComList from "@/common/searchComFromComList";
+import { Button } from "antd";
 
 interface Distance {
   startLeft: number | undefined;
@@ -168,15 +169,31 @@ export default function Index() {
   };
 
   return (
-    <div
-      onDrop={onDrop}
-      onDragOver={onDragOver}
-      onDragEnter={onDragEnter}
-      className="canvasArea"
-    >
-      {comListTarget.map((com) => {
-        return getRenderTargetCom(com);
-      })}
+    <div className="flex flex-col canvasArea">
+      <div className="h-12 bg-white flex justify-between items-center">
+        <span className="ml-2">pageId</span>
+        <div>
+          <Button className="bg-emerald-500 mr-2" type="primary">
+            发布
+          </Button>
+          <Button className="mr-2" type="primary">
+            保存
+          </Button>
+          <Button className="mr-2" danger type="primary">
+            删除
+          </Button>
+        </div>
+      </div>
+      <div
+        onDrop={onDrop}
+        onDragOver={onDragOver}
+        onDragEnter={onDragEnter}
+        className="canvasArea"
+      >
+        {comListTarget.map((com) => {
+          return getRenderTargetCom(com);
+        })}
+      </div>
     </div>
   );
 }

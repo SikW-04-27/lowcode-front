@@ -1,17 +1,14 @@
 .designTop {
-  position: absolute;
-  height: 10%;
-  color: rgb(211, 202, 202);
+  height: 100px;
+  color: rgb(205, 211, 202);
   width: 100%;
-  z-index: 1000;
   /* border-bottom: 1px solid rgb(209, 203, 203); */
   box-shadow: 0 0 2px 2px rgb(209, 203, 203);
-  background-color: #ffffff;
+  background-color: #001529;
 }
 
-.designTop .title {
-  color: rgb(192, 190, 230);
-  position: relative;
+.title {
+  color: rgb(190, 230, 202);
   left: 100px;
   font-size: 28px;
   top: 15px;

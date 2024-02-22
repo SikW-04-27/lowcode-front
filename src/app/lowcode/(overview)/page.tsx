@@ -4,7 +4,7 @@ import ConfigurationArea from "@/app/components/lowcode/content/ConfigurationAre
 
 export default function Page() {
   return (
-    <div>
+    <div className="flex flex-row">
       <ComponentsArea />
       <CanvasArea />
       <ConfigurationArea />

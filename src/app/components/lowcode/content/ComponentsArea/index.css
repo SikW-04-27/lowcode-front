@@ -1,9 +1,10 @@
 .ComponentsArea {
   width: 20%;
-  position: absolute;
-  top: 10%;
+  /* position: absolute; */
+  /* top: 10%; */
   background-color: white;
-  height: 90%;
+  /* height: 90%; */
+  overflow: auto;
 }
 
 .componentItem {
