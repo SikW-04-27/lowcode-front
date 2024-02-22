@@ -1,12 +1,12 @@
 import { Button } from "antd";
-import { ComponentCommonProps } from "../commonType";
+import { ComponentCommonProps, SizeType } from "../commonType";
 interface PropsType extends ComponentCommonProps {
   caption: string;
   danger: boolean;
   disabled: boolean;
   ghost: boolean;
   shape: "default" | "circle" | "round";
-  size: "large" | "middle" | "small";
+  size: SizeType;
 }
 export default function Index(props: PropsType) {
   const { caption, danger, disabled, ghost, shape, size, configStyle } = props;

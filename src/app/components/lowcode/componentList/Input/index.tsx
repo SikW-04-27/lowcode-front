@@ -1,8 +1,8 @@
 import { Input } from "antd";
-import { ComponentCommonProps } from "../commonType";
+import { ComponentCommonProps, SizeType } from "../commonType";
 interface PropsType extends ComponentCommonProps {
   disabled: boolean;
-  size: "large" | "middle" | "small";
+  size: SizeType;
   maxLength: number;
   showCount: boolean;
   placeholder: string;

@@ -18,3 +18,5 @@ export interface ComStyle {
 export interface ComponentCommonProps {
   configStyle?: any;
 }
+
+export type SizeType = "large" | "middle" | "small";

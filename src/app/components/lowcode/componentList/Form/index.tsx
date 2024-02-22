@@ -1,8 +1,17 @@
 import searchComFromComList from "@/common/searchComFromComList";
 import useDispatch from "@/store/useDispatch";
 import { Form } from "antd";
+import { ComponentCommonProps, SizeType } from "../commonType";
 
-export default function Index(props: any) {
+interface PropsType extends ComponentCommonProps {
+  children: any;
+  disabled: boolean;
+  labelAlign: "left" | "right";
+  labelWrap: boolean;
+  size: SizeType;
+  colon: boolean;
+}
+export default function Index(props: PropsType) {
   const {
     children,
     disabled,
