@@ -1,9 +1,10 @@
 "use client";
-import React from "react";
+import React, { useEffect, useState } from "react";
 import { Layout, Flex, Input } from "antd";
 import { projectItemInfo } from "@/common/type";
-import MyProjectList from "./components/enter/MyProjectList/Index";
+import MyProjectList from "./components/enter/MyProjectList";
 import ProjectList from "./components/enter/ProjectList";
+import { getAllPage } from "@/request/api";
 
 const { Header, Footer, Sider, Content } = Layout;
 
@@ -33,7 +34,7 @@ export default function Page() {
       authorAvatar: "",
       updateTime: "2023-12-2",
       projectDescription: "是一个简单的表单",
-      projectName: "表单页面",
+      pageName: "表单页面",
     },
     {
       id: "1",
@@ -41,14 +42,22 @@ export default function Page() {
       authorAvatar: "",
       updateTime: "2023-12-2",
       projectDescription: "是一个简单的表单",
-      projectName: "表单页面",
+      pageName: "表单页面",
     },
   ];
+
+  const [projectList, setProjectList] = useState([]);
+  useEffect(() => {
+    getAllPage().then((res) => {
+      console.log("111", res.data);
+      setProjectList(res.data);
+    });
+  }, []);
   return (
     <Flex>
       <Layout className="bg-white">
         <Sider className="bg-white" style={siderStyle} width={300}>
-          <MyProjectList data={data} />
+          <MyProjectList data={projectList} />
         </Sider>
         <Layout>
           <Content style={contentStyle} className="pt-8 px-4">

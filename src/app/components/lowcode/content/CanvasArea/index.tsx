@@ -168,12 +168,21 @@ export default function Index() {
     );
   };
 
+  const push = () => {
+    const com = searchComFromComList(comListTarget, selectId);
+    // api.pageInfo.create({
+    //   name: com?.name,
+    //   pageDSL: com,
+    //   isPublic: true,
+    // });
+  };
+
   return (
     <div className="flex flex-col canvasArea">
       <div className="h-12 bg-white flex justify-between items-center">
         <span className="ml-2">pageId</span>
         <div>
-          <Button className="bg-emerald-500 mr-2" type="primary">
+          <Button onClick={push} className="bg-emerald-500 mr-2" type="primary">
             发布
           </Button>
           <Button className="mr-2" type="primary">

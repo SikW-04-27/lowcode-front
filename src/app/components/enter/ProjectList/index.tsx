@@ -12,7 +12,7 @@ export default function ProjectList(props: PropsType) {
     return (
       <Card
         className="text-left m-2"
-        key={item.id}
+        key={item.id + new Date().valueOf()}
         size="small"
         style={{ width: 250 }}
         actions={[<EyeOutlined key="eye" />, <CopyOutlined key="copy" />]}
@@ -26,7 +26,7 @@ export default function ProjectList(props: PropsType) {
               }
             />
           }
-          title={item.projectName}
+          title={item.pageName}
           description={item.projectDescription}
         />
       </Card>

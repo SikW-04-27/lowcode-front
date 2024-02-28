@@ -6,9 +6,13 @@ interface PropsType {
 }
 export default function MyProjectList(props: PropsType) {
   const data = props.data;
+  console.log(123, data);
+
   const projectList = data.map((projectItem) => {
+    console.log(projectItem);
+
     return (
-      <div key={projectItem.id}>
+      <div key={projectItem.id + new Date()}>
         <div className="my-1 flex-row flex items-center">
           <Avatar
             className="w-5 h-5 mr-1"
@@ -17,7 +21,7 @@ export default function MyProjectList(props: PropsType) {
               `https://api.dicebear.com/7.x/miniavs/svg?seed=${projectItem.id}`
             }
           />
-          <div className="">{projectItem.projectName}</div>
+          <div className="">{projectItem.pageName}</div>
         </div>
         {/* <Divider className="my-1" /> */}
       </div>
