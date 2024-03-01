@@ -93,7 +93,7 @@ export function post(url: string, data: any) {
  * @returns {Promise}
  */
 export function patch(url: string, data = {}) {
-  return new Promise((resolve, reject) => {
+  return new Promise<responseType>((resolve, reject) => {
     axios.patch(url, data).then(
       (response) => {
         resolve(response.data);

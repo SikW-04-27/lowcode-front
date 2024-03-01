@@ -8,6 +8,7 @@ import { comType } from "@/common/type";
 import { lowcodeAction } from "@/store/actionType";
 import searchComFromComList from "@/common/searchComFromComList";
 import { Button } from "antd";
+import { updatePage } from "@/request/api";
 
 interface Distance {
   startLeft: number | undefined;
@@ -16,8 +17,13 @@ interface Distance {
   endTop: number | undefined;
 }
 
-export default function Index() {
+interface PropsType {
+  pageId: string;
+}
+
+export default function Index(props: PropsType) {
   const dispatch = store.dispatch;
+  const pageId = props.pageId;
   // 当前正在拖拽的组件
   const [dragComId, setDragComId] = useState<string>("");
   const [selectId, setSelectId] = useState<string>("");
@@ -169,12 +175,9 @@ export default function Index() {
   };
 
   const push = () => {
-    const com = searchComFromComList(comListTarget, selectId);
-    // api.pageInfo.create({
-    //   name: com?.name,
-    //   pageDSL: com,
-    //   isPublic: true,
-    // });
+    updatePage(pageId, { pageDSL: comListTarget }).then((res) => {
+      console.log(res);
+    });
   };
 
   return (
