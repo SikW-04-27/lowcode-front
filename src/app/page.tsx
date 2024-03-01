@@ -49,8 +49,7 @@ export default function Page() {
   const [projectList, setProjectList] = useState([]);
   useEffect(() => {
     getAllPage().then((res) => {
-      console.log("111", res.data);
-      setProjectList(res.data);
+      setProjectList(res);
     });
   }, []);
   return (
@@ -62,7 +61,7 @@ export default function Page() {
         <Layout>
           <Content style={contentStyle} className="pt-8 px-4">
             <Input placeholder="搜索社区项目" className="mb-4" />
-            <ProjectList projectList={data} />
+            <ProjectList projectList={projectList} />
           </Content>
         </Layout>
       </Layout>

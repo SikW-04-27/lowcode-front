@@ -3,6 +3,12 @@
  */
 import axios from "axios";
 
+export interface responseType {
+  code: number;
+  data: any;
+  msg: string;
+}
+
 axios.defaults.timeout = 100000;
 axios.defaults.baseURL = "http://localhost:5000/";
 
@@ -44,7 +50,7 @@ axios.interceptors.response.use(
  * @returns {Promise}
  */
 export function get(url: string, params = {}) {
-  return new Promise((resolve, reject) => {
+  return new Promise<responseType>((resolve, reject) => {
     axios
       .get(url, {
         params: params,
@@ -67,7 +73,7 @@ export function get(url: string, params = {}) {
  */
 
 export function post(url: string, data: any) {
-  return new Promise((resolve, reject) => {
+  return new Promise<responseType>((resolve, reject) => {
     axios.post(url, data).then(
       (response) => {
         //关闭进度条

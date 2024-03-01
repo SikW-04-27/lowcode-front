@@ -1,7 +1,13 @@
-import { post } from "../http";
+import { get, post } from "../http";
 
 export function create(data: any) {
-  post("pageInfo", data).then((res) => {
-    console.log(res);
+  return post("pageInfo", data).then((res) => {
+    return res.data;
+  });
+}
+
+export function getAllPage(data: any) {
+  return get("pageInfo", data).then((res) => {
+    return res.data;
   });
 }

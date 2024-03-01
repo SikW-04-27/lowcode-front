@@ -32,10 +32,5 @@ export default function ProjectList(props: PropsType) {
       </Card>
     );
   });
-  return (
-    <div className="flex flex-wrap">
-      {projectCards}
-      {projectCards}
-    </div>
-  );
+  return <div className="flex flex-wrap">{projectCards}</div>;
 }

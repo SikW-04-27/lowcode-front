@@ -1,12 +1,17 @@
 import { projectItemInfo } from "@/common/type";
 import { Avatar, Button, Divider, Input, List } from "antd";
+import { useRouter } from "next/navigation";
 
 interface PropsType {
   data: projectItemInfo[];
 }
 export default function MyProjectList(props: PropsType) {
+  const router = useRouter();
   const data = props.data;
-  console.log(123, data);
+
+  const createPage = () => {
+    router.push("/create");
+  };
 
   const projectList = data.map((projectItem) => {
     console.log(projectItem);
@@ -37,6 +42,7 @@ export default function MyProjectList(props: PropsType) {
             type="primary"
             size="small"
             className="w-12 h-6 text-xs bg-green-600"
+            onClick={createPage}
           >
             新建
           </Button>
