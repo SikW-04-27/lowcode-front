@@ -30,3 +30,9 @@ export function login(data: any) {
     return res.data;
   });
 }
+
+export function register(data: any) {
+  return post("user/register", data).then((res) => {
+    return res.data;
+  });
+}
