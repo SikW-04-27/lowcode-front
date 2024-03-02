@@ -24,3 +24,9 @@ export function updatePage(id: string, data: any) {
     return res.data;
   });
 }
+
+export function login(data: any) {
+  return post("user/login", data).then((res) => {
+    return res.data;
+  });
+}
