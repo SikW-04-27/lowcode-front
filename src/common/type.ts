@@ -7,11 +7,16 @@ export interface comType {
   [props: string]: any;
 }
 
-export interface projectItemInfo {
-  author: string;
+export interface User {
+  id: number;
+  userName: string;
+}
+
+export interface PageInfo {
+  author: User;
   id: string;
   pageName: string;
   updateTime: string;
   authorAvatar?: string;
-  projectDescription?: string;
+  pageDescription?: string;
 }

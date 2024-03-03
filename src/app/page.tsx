@@ -4,7 +4,7 @@ import { Layout, Flex, Input } from "antd";
 import { projectItemInfo } from "@/common/type";
 import MyProjectList from "./components/enter/MyProjectList";
 import ProjectList from "./components/enter/ProjectList";
-import { getAllPage } from "@/request/api";
+import { getAllPage, getUserPages } from "@/request/api";
 
 const { Header, Footer, Sider, Content } = Layout;
 
@@ -47,16 +47,20 @@ export default function Page() {
   ];
 
   const [projectList, setProjectList] = useState([]);
+  const [userPages, setUserPages] = useState([]);
   useEffect(() => {
     getAllPage().then((res) => {
       setProjectList(res);
+    });
+    getUserPages().then((res) => {
+      setUserPages(res);
     });
   }, []);
   return (
     <Flex>
       <Layout className="bg-white">
         <Sider className="bg-white" style={siderStyle} width={300}>
-          <MyProjectList data={projectList} />
+          <MyProjectList data={userPages} />
         </Sider>
         <Layout>
           <Content style={contentStyle} className="pt-8 px-4">

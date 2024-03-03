@@ -1,9 +1,9 @@
-import { projectItemInfo } from "@/common/type";
+import { PageInfo } from "@/common/type";
 import { Avatar, Card, Input } from "antd";
 import { EyeOutlined, CopyOutlined } from "@ant-design/icons";
 
 interface PropsType {
-  projectList: projectItemInfo[];
+  projectList: PageInfo[];
 }
 
 export default function ProjectList(props: PropsType) {
@@ -27,7 +27,7 @@ export default function ProjectList(props: PropsType) {
             />
           }
           title={item.pageName}
-          description={item.projectDescription}
+          description={item.pageDescription}
         />
       </Card>
     );

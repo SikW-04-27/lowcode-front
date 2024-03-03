@@ -14,13 +14,19 @@ export function getAllPage(data?: any) {
 }
 
 export function getOnePage(id?: string) {
-  return get(`pageInfo/${id}`).then((res) => {
+  return get(`pageInfo/page/${id}`).then((res) => {
     return res.data;
   });
 }
 
 export function updatePage(id: string, data: any) {
   return patch(`pageInfo/${id}`, data).then((res) => {
+    return res.data;
+  });
+}
+
+export function getUserPages() {
+  return get(`pageInfo/getUserPages`).then((res) => {
     return res.data;
   });
 }
