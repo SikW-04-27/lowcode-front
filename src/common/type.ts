@@ -14,7 +14,7 @@ export interface User {
 
 export interface PageInfo {
   author: User;
-  id: string;
+  id: number;
   pageName: string;
   updateTime: string;
   authorAvatar?: string;

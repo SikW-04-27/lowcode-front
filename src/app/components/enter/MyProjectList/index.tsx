@@ -13,11 +13,14 @@ export default function MyProjectList(props: PropsType) {
     router.push("/create");
   };
 
+  const toPageDetail = (pageId: number) => {
+    router.push(`lowcode/${pageId}`);
+  };
+
   const projectList = data.map((pageInfo) => {
-    console.log(pageInfo);
     const author = pageInfo.author;
     return (
-      <div key={pageInfo.id + new Date()}>
+      <div key={pageInfo.id}>
         <div className="my-1 flex-row flex items-center">
           <Avatar
             className="w-5 h-5 mr-1"
@@ -28,7 +31,9 @@ export default function MyProjectList(props: PropsType) {
           />
           <div className="">{author.userName}</div>
           <div className="mx-1"> / </div>
-          <a className="">{pageInfo.pageName}</a>
+          <a className="" onClick={() => toPageDetail(pageInfo.id)}>
+            {pageInfo.pageName}
+          </a>
         </div>
         {/* <Divider className="my-1" /> */}
       </div>
