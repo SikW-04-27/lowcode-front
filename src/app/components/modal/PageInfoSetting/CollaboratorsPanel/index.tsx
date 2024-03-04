@@ -1,5 +1,9 @@
 import { User } from "@/common/type";
-import { findCollaborator } from "@/request/api";
+import {
+  addCollaborator,
+  findCollaborator,
+  removeCollaborator,
+} from "@/request/api";
 import { debounce } from "@/utils/utils";
 import { Avatar, Button, Input, List } from "antd";
 import { useEffect, useState } from "react";
@@ -7,8 +11,12 @@ import { useEffect, useState } from "react";
 interface PropsType {
   pageId: number;
 }
+interface CollaboratorType extends User {
+  isCollaborator: boolean;
+  isAuthor: boolean;
+}
 export default function CollaboratorsPanel(props: PropsType) {
-  const [collaborators, setCollaborators] = useState<User[]>([]);
+  const [collaborators, setCollaborators] = useState<CollaboratorType[]>([]);
 
   const getFindCollaborator = (value?: string) => {
     findCollaborator({
@@ -23,6 +31,24 @@ export default function CollaboratorsPanel(props: PropsType) {
   const searchUser = (e: any) => {
     const value = e.target.value;
     getFindCollaborator(value);
+  };
+
+  const confirmRemoveCollaborator = (userId: number) => {
+    removeCollaborator({
+      pageId: props.pageId,
+      userId,
+    }).then((res) => {
+      console.log(res);
+    });
+  };
+
+  const confirmAddCollaborator = (userId: number) => {
+    addCollaborator({
+      pageId: props.pageId,
+      userId,
+    }).then((res) => {
+      console.log(res);
+    });
   };
 
   useEffect(() => {
@@ -52,12 +78,26 @@ export default function CollaboratorsPanel(props: PropsType) {
                 <div>{user.userName}</div>
               </div>
               <div>
-                {user.isCollaborator ? (
-                  <Button danger type="primary">
-                    删除协作者
-                  </Button>
+                {user.isAuthor ? (
+                  user.isCollaborator ? (
+                    <Button
+                      onClick={() => confirmRemoveCollaborator(user.id)}
+                      danger
+                      type="primary"
+                    >
+                      删除协作者
+                    </Button>
+                  ) : (
+                    <Button
+                      onClick={() => confirmAddCollaborator(user.id)}
+                      className="bg-green-600"
+                      type="primary"
+                    >
+                      添加协作者
+                    </Button>
+                  )
                 ) : (
-                  <Button type="primary">添加协作者</Button>
+                  <></>
                 )}
               </div>
             </List.Item>

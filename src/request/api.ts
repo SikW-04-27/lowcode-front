@@ -48,3 +48,15 @@ export function findCollaborator(params: any) {
     return res.data;
   });
 }
+
+export function addCollaborator(data: any) {
+  return post("pageInfo/addCollaborator", data).then((res) => {
+    return res.data;
+  });
+}
+
+export function removeCollaborator(data: any) {
+  return post("pageInfo/removeCollaborator", data).then((res) => {
+    return res.data;
+  });
+}

@@ -11,7 +11,6 @@ export interface User {
   id: number;
   userName: string;
   avatar?: string;
-  isCollaborator?: boolean;
 }
 
 export interface PageInfo {
