@@ -8,7 +8,7 @@ import { comType } from "@/common/type";
 import { lowcodeAction } from "@/store/actionType";
 import searchComFromComList from "@/common/searchComFromComList";
 import { Button } from "antd";
-import { updatePage } from "@/request/api";
+import { updatePageInfo } from "@/request/api";
 import PageInfoSetting from "@/app/components/modal/PageInfoSetting";
 
 interface Distance {
@@ -20,6 +20,7 @@ interface Distance {
 
 interface PropsType {
   pageId: string;
+  pageName: string;
 }
 
 export default function Index(props: PropsType) {
@@ -176,7 +177,7 @@ export default function Index(props: PropsType) {
   };
 
   const push = () => {
-    updatePage(pageId, { pageDSL: comListTarget }).then((res) => {
+    updatePageInfo(+pageId, { pageDSL: comListTarget }).then((res) => {
       console.log(res);
     });
   };
@@ -189,7 +190,7 @@ export default function Index(props: PropsType) {
   return (
     <div className="flex flex-col canvasArea">
       <div className="h-12 bg-white flex justify-between items-center">
-        <span className="ml-2">pageId</span>
+        <span className="ml-2">{props.pageName}</span>
         <div>
           <Button onClick={push} className="bg-emerald-500 mr-2" type="primary">
             发布

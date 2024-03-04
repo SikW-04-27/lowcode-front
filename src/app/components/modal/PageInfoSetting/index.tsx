@@ -4,6 +4,7 @@ import { Button, Drawer, Radio, Space, Tabs } from "antd";
 import { PageInfo } from "@/common/type";
 import useDispatch from "@/store/useDispatch";
 import CollaboratorsPanel from "./CollaboratorsPanel";
+import BasePageInfoForm from "../../common/BasePageInfoForm";
 
 interface PropsType {
   isShow: boolean;
@@ -19,7 +20,7 @@ export default function PageInfoSetting(props: PropsType) {
     {
       key: "1",
       label: "基础设置",
-      children: "Content of Tab Pane 1",
+      children: <BasePageInfoForm isModify pageInfo={pageInfo} />,
     },
     {
       key: "2",

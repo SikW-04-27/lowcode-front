@@ -20,5 +20,6 @@ export interface PageInfo {
   updateTime: string;
   authorAvatar?: string;
   pageDescription?: string;
+  isPublic: boolean;
   pageDSL: any;
 }

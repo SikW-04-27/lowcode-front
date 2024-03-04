@@ -19,7 +19,7 @@ export function getOnePage(id?: string) {
   });
 }
 
-export function updatePage(id: string, data: any) {
+export function updatePageInfo(id: number, data: any) {
   return patch(`pageInfo/${id}`, data).then((res) => {
     return res.data;
   });

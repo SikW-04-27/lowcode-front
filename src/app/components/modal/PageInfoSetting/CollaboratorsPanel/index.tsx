@@ -17,6 +17,7 @@ interface CollaboratorType extends User {
 }
 export default function CollaboratorsPanel(props: PropsType) {
   const [collaborators, setCollaborators] = useState<CollaboratorType[]>([]);
+  const [searchInput, setSearchInput] = useState("");
 
   const getFindCollaborator = (value?: string) => {
     findCollaborator({
@@ -28,9 +29,16 @@ export default function CollaboratorsPanel(props: PropsType) {
     });
   };
 
-  const searchUser = (e: any) => {
-    const value = e.target.value;
+  const searchUser = (value: string) => {
     getFindCollaborator(value);
+  };
+
+  const debounceSearchUser = debounce(searchUser, 500);
+
+  const onChange = (e: any) => {
+    const value = e.target.value;
+    setSearchInput(value);
+    debounceSearchUser(value);
   };
 
   const confirmRemoveCollaborator = (userId: number) => {
@@ -39,6 +47,7 @@ export default function CollaboratorsPanel(props: PropsType) {
       userId,
     }).then((res) => {
       console.log(res);
+      searchUser(searchInput);
     });
   };
 
@@ -48,6 +57,7 @@ export default function CollaboratorsPanel(props: PropsType) {
       userId,
     }).then((res) => {
       console.log(res);
+      searchUser(searchInput);
     });
   };
 
@@ -60,7 +70,8 @@ export default function CollaboratorsPanel(props: PropsType) {
       <Input
         className="mb-3"
         placeholder="搜索用户"
-        onChange={debounce(searchUser, 500)}
+        onChange={onChange}
+        value={searchInput}
       />
       <List
         bordered
