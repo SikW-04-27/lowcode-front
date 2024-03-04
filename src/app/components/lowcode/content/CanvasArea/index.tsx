@@ -9,6 +9,7 @@ import { lowcodeAction } from "@/store/actionType";
 import searchComFromComList from "@/common/searchComFromComList";
 import { Button } from "antd";
 import { updatePage } from "@/request/api";
+import PageInfoSetting from "@/app/components/modal/PageInfoSetting";
 
 interface Distance {
   startLeft: number | undefined;
@@ -180,6 +181,11 @@ export default function Index(props: PropsType) {
     });
   };
 
+  const [showPageInfo, setShowPageInfo] = useState(false);
+  const showPageInfoSetting = () => {
+    setShowPageInfo(true);
+  };
+
   return (
     <div className="flex flex-col canvasArea">
       <div className="h-12 bg-white flex justify-between items-center">
@@ -188,7 +194,7 @@ export default function Index(props: PropsType) {
           <Button onClick={push} className="bg-emerald-500 mr-2" type="primary">
             发布
           </Button>
-          <Button className="mr-2" type="primary">
+          <Button onClick={showPageInfoSetting} className="mr-2" type="primary">
             保存
           </Button>
           <Button className="mr-2" danger type="primary">
@@ -206,6 +212,10 @@ export default function Index(props: PropsType) {
           return getRenderTargetCom(com);
         })}
       </div>
+      <PageInfoSetting
+        isShow={showPageInfo}
+        onClose={() => setShowPageInfo(false)}
+      />
     </div>
   );
 }

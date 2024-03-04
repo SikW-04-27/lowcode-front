@@ -42,3 +42,9 @@ export function register(data: any) {
     return res.data;
   });
 }
+
+export function findCollaborator(params: any) {
+  return get("pageInfo/collaborators", params).then((res) => {
+    return res.data;
+  });
+}

@@ -2,6 +2,7 @@
 import CanvasArea from "@/app/components/lowcode/content/CanvasArea";
 import ComponentsArea from "@/app/components/lowcode/content/ComponentsArea";
 import ConfigurationArea from "@/app/components/lowcode/content/ConfigurationArea";
+import { PageInfo } from "@/common/type";
 import { getOnePage } from "@/request/api";
 import store from "@/store";
 import { lowcodeAction } from "@/store/actionType";
@@ -14,8 +15,9 @@ export default function Page(props: PropsType) {
   const dispatch = store.dispatch;
   const pageId = props.params.id;
   useEffect(() => {
-    getOnePage(pageId).then((res) => {
+    getOnePage(pageId).then((res: PageInfo) => {
       dispatch({ type: lowcodeAction.updateComList, value: res.pageDSL || [] });
+      dispatch({ type: lowcodeAction.updatePageInfo, value: res });
     });
   }, []);
   return (

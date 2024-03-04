@@ -10,6 +10,8 @@ export interface comType {
 export interface User {
   id: number;
   userName: string;
+  avatar?: string;
+  isCollaborator?: boolean;
 }
 
 export interface PageInfo {
@@ -19,4 +21,5 @@ export interface PageInfo {
   updateTime: string;
   authorAvatar?: string;
   pageDescription?: string;
+  pageDSL: any;
 }
