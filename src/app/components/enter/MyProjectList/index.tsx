@@ -25,7 +25,7 @@ export default function MyProjectList(props: PropsType) {
           <Avatar
             className="w-5 h-5 mr-1"
             src={
-              pageInfo.authorAvatar ||
+              pageInfo?.author?.avatar ||
               `https://api.dicebear.com/7.x/miniavs/svg?seed=${pageInfo.id}`
             }
           />

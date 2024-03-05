@@ -31,7 +31,7 @@ export default function ProjectList(props: PropsType) {
           avatar={
             <Avatar
               src={
-                pageInfo.authorAvatar ||
+                pageInfo?.author?.avatar ||
                 "https://api.dicebear.com/7.x/miniavs/svg?seed=2"
               }
             />

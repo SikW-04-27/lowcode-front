@@ -70,7 +70,7 @@ export default function BasePageInfoForm(props: PropsType) {
               src={
                 isModify
                   ? pageInfo?.author.avatar || ""
-                  : userInfo?.author || ""
+                  : userInfo?.avatar || ""
               }
             />
             <span className="ml-2">

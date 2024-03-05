@@ -7,7 +7,7 @@ import type { GetProp, UploadProps } from "antd";
 
 const onFinish = (values: any) => {
   console.log(values);
-  values.avatar = "";
+  // values.avatar = "";
   register(values).then((res) => {
     localStorage.setItem("userInfo", JSON.stringify(res));
   });
@@ -68,6 +68,11 @@ export default function Page() {
       <div style={{ marginTop: 8 }}>Upload</div>
     </button>
   );
+
+  const getAvatarUrl = (e: any) => {
+    const file = e.file;
+    return file?.response?.data?.url;
+  };
   return (
     <div className="flex justify-center pt-20">
       <Form
@@ -80,13 +85,14 @@ export default function Page() {
         onFinishFailed={onFinishFailed}
         autoComplete="off"
       >
-        <Form.Item name="avatar">
+        <Form.Item name="avatar" getValueFromEvent={getAvatarUrl}>
           <Upload
-            name="avatar"
+            maxCount={1}
+            name="file"
             listType="picture-circle"
-            className="avatar-uploader"
+            className="avatar-uploader overflow-hidden"
             showUploadList={false}
-            action="https://run.mocky.io/v3/435e224c-44fb-4773-9faf-380c5e6a2188"
+            action="http://localhost:5000/upload/avatar"
             beforeUpload={beforeUpload}
             onChange={handleChange}
           >
