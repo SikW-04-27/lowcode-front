@@ -1,13 +1,20 @@
 import { PageInfo } from "@/common/type";
+import { getUserPages } from "@/request/api";
+import { debounce } from "@/utils/utils";
 import { Avatar, Button, Divider, Input, List } from "antd";
 import { useRouter } from "next/navigation";
+import { useEffect, useState } from "react";
 
-interface PropsType {
-  data: PageInfo[];
-}
+interface PropsType {}
 export default function MyProjectList(props: PropsType) {
   const router = useRouter();
-  const data = props.data;
+  const [userPages, setUserPages] = useState<PageInfo[]>([]);
+
+  const requestUserPages = (value?: string) => {
+    getUserPages({ searchText: value || "" }).then((res) => {
+      setUserPages(res);
+    });
+  };
 
   const createPage = () => {
     router.push("/create");
@@ -17,25 +24,34 @@ export default function MyProjectList(props: PropsType) {
     router.push(`lowcode/${pageId}`);
   };
 
-  const projectList = data.map((pageInfo) => {
-    const author = pageInfo.author;
+  const debounceSearchUserPage = debounce(requestUserPages, 500);
+  const onChange = (e: any) => {
+    const value = e.target.value;
+    debounceSearchUserPage(value);
+  };
+
+  useEffect(() => {
+    requestUserPages();
+  }, []);
+
+  const projectList = userPages.map((pageInfo) => {
+    const author = pageInfo?.author || {};
     return (
       <div key={pageInfo.id}>
         <div className="my-1 flex-row flex items-center">
           <Avatar
             className="w-5 h-5 mr-1"
             src={
-              pageInfo?.author?.avatar ||
+              author?.avatar ||
               `https://api.dicebear.com/7.x/miniavs/svg?seed=${pageInfo.id}`
             }
           />
-          <div className="">{author.userName}</div>
+          <div className="">{author.userName || "默认用户"}</div>
           <div className="mx-1"> / </div>
           <a className="" onClick={() => toPageDetail(pageInfo.id)}>
             {pageInfo.pageName}
           </a>
         </div>
-        {/* <Divider className="my-1" /> */}
       </div>
     );
   });
@@ -55,7 +71,11 @@ export default function MyProjectList(props: PropsType) {
           </Button>
         </div>
 
-        <Input className="mb-2" placeholder="请输入项目名" />
+        <Input
+          className="mb-2"
+          placeholder="请输入项目名"
+          onChange={onChange}
+        />
         {projectList}
       </div>
     </div>

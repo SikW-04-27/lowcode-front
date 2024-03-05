@@ -31,8 +31,8 @@ export function removeOnePage(id: number) {
   });
 }
 
-export function getUserPages() {
-  return get(`pageInfo/getUserPages`).then((res) => {
+export function getUserPages(params: any) {
+  return get(`pageInfo/getUserPages`, params).then((res) => {
     return res.data;
   });
 }

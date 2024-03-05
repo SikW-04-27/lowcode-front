@@ -33,7 +33,7 @@ export default function CollaboratorsPanel(props: PropsType) {
     getFindCollaborator(value);
   };
 
-  const debounceSearchUser = debounce(searchUser, 500);
+  const debounceSearchUser = debounce(getFindCollaborator, 500);
 
   const onChange = (e: any) => {
     const value = e.target.value;
