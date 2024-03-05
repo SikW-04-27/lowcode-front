@@ -5,6 +5,7 @@ import { PageInfo } from "@/common/type";
 import useDispatch from "@/store/useDispatch";
 import CollaboratorsPanel from "./CollaboratorsPanel";
 import BasePageInfoForm from "../../common/BasePageInfoForm";
+import DangerOperators from "./DangerOperators";
 
 interface PropsType {
   isShow: boolean;
@@ -26,6 +27,11 @@ export default function PageInfoSetting(props: PropsType) {
       key: "2",
       label: "协作者设置",
       children: <CollaboratorsPanel pageId={pageInfo?.id || -1} />,
+    },
+    {
+      key: "3",
+      label: "高危操作",
+      children: <DangerOperators pageId={pageInfo?.id || -1} />,
     },
   ];
 

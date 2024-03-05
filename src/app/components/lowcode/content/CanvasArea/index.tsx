@@ -8,7 +8,7 @@ import { comType } from "@/common/type";
 import { lowcodeAction } from "@/store/actionType";
 import searchComFromComList from "@/common/searchComFromComList";
 import { Button } from "antd";
-import { updatePageInfo } from "@/request/api";
+import { removeOnePage, updatePageInfo } from "@/request/api";
 import PageInfoSetting from "@/app/components/modal/PageInfoSetting";
 
 interface Distance {
@@ -197,9 +197,6 @@ export default function Index(props: PropsType) {
           </Button>
           <Button onClick={showPageInfoSetting} className="mr-2" type="primary">
             保存
-          </Button>
-          <Button className="mr-2" danger type="primary">
-            删除
           </Button>
         </div>
       </div>

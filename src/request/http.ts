@@ -111,15 +111,15 @@ export function patch(url: string, data = {}) {
 }
 
 /**
- * 封装put请求
+ * 封装delete请求
  * @param url
  * @param data
  * @returns {Promise}
  */
 
-export function put(url: string, data = {}) {
-  return new Promise((resolve, reject) => {
-    axios.put(url, data).then(
+export function del(url: string, data = {}) {
+  return new Promise<responseType>((resolve, reject) => {
+    axios.delete(url, data).then(
       (response) => {
         resolve(response.data);
       },

@@ -1,4 +1,4 @@
-import { get, patch, post, responseType } from "./http";
+import { del, get, patch, post, responseType } from "./http";
 import * as pageInfo from "./api/pageInfo";
 
 export function createPage(data: any) {
@@ -21,6 +21,12 @@ export function getOnePage(id?: string) {
 
 export function updatePageInfo(id: number, data: any) {
   return patch(`pageInfo/${id}`, data).then((res) => {
+    return res.data;
+  });
+}
+
+export function removeOnePage(id: number) {
+  return del(`pageInfo/${id}`).then((res) => {
     return res.data;
   });
 }
