@@ -1,4 +1,7 @@
-export function debounce(func: Function, delay: number) {
+export function debounce(
+  func: Function,
+  delay: number
+): (...args: any[]) => void {
   let timeoutId: NodeJS.Timeout;
 
   return function (...args: any[]) {

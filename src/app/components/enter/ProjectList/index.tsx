@@ -1,20 +1,28 @@
 import { PageInfo } from "@/common/type";
-import { Avatar, Card, Input } from "antd";
+import { Avatar, Card, Input, Pagination } from "antd";
 import { EyeOutlined, CopyOutlined } from "@ant-design/icons";
 import { useRouter } from "next/navigation";
 import { getAllPages } from "@/request/api";
 import { useEffect, useState } from "react";
-import { debounce } from "@/utils/utils";
+import useDebounce from "@/utils/useDebounce";
 
 interface PropsType {}
 
 export default function ProjectList(props: PropsType) {
   const router = useRouter();
   const [pageList, setPageList] = useState<PageInfo[]>([]);
+  const [total, setTotal] = useState(0);
+  const [searchText, setSearchText] = useState("");
+  const [pageNum, setPageNum] = useState(1);
 
-  const requestAllPages = (value?: string) => {
-    getAllPages({ searchText: value || "" }).then((res) => {
-      setPageList(res);
+  const requestAllPages = (
+    searchText: string = "",
+    pageNum?: number,
+    limit: number = 3
+  ) => {
+    getAllPages({ searchText, pageNum, limit }).then((res: any) => {
+      setPageList(res.data);
+      setTotal(res.total);
     });
   };
 
@@ -22,10 +30,17 @@ export default function ProjectList(props: PropsType) {
     router.push(`lowcode/${pageId}`);
   };
 
-  const debounceSearchAllPages = debounce(requestAllPages, 500);
+  const debounceSearchAllPages = useDebounce(requestAllPages, 1000);
   const onChange = (e: any) => {
     const value = e.target.value;
-    debounceSearchAllPages(value);
+    setSearchText(value);
+    debounceSearchAllPages(value, 1);
+    setPageNum(1);
+  };
+
+  const changePageNum = (e: number) => {
+    setPageNum(e);
+    requestAllPages(searchText, e);
   };
 
   useEffect(() => {
@@ -64,6 +79,13 @@ export default function ProjectList(props: PropsType) {
     <div>
       <Input className="mb-2" placeholder="搜索社区项目" onChange={onChange} />
       <div className="flex flex-wrap">{projectCards}</div>
+      <Pagination
+        defaultPageSize={3}
+        defaultCurrent={1}
+        total={total}
+        current={pageNum}
+        onChange={changePageNum}
+      />
     </div>
   );
 }
