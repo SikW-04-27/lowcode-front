@@ -22,4 +22,6 @@ export interface PageInfo {
   pageDescription?: string;
   isPublic: boolean;
   pageDSL: any;
+
+  writable?: boolean;
 }

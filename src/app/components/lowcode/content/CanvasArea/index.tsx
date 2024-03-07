@@ -21,11 +21,13 @@ interface Distance {
 interface PropsType {
   pageId: string;
   pageName: string;
+  writable: boolean;
 }
 
 export default function Index(props: PropsType) {
   const dispatch = store.dispatch;
   const pageId = props.pageId;
+  const writable = props.writable;
   // 当前正在拖拽的组件
   const [dragComId, setDragComId] = useState<string>("");
   const [selectId, setSelectId] = useState<string>("");
@@ -41,6 +43,7 @@ export default function Index(props: PropsType) {
 
   // 拖拽回调
   const onDrop = (e: any) => {
+    if (!writable) return;
     distance.current.endLeft = e.clientX;
     distance.current.endTop = e.clientY;
     let style: any;
@@ -92,6 +95,7 @@ export default function Index(props: PropsType) {
 
   const onDropContainer = (com: comType) => {
     return (e: any) => {
+      if (!writable) return;
       const dragCom = searchComFromComList(comListTarget, dragComId);
       if (com.name === "Form" || com.name === "Card") {
         if (dragCom && dragCom !== com) {
@@ -139,6 +143,7 @@ export default function Index(props: PropsType) {
   // 拖拽开始（画布上现有的组件）
   const onDragStart = (com: comType) => {
     return (e: any) => {
+      if (!writable) return;
       setDragComId(com.id);
       // 记录开始位置
       distance.current.startLeft = e.clientX;
@@ -148,6 +153,7 @@ export default function Index(props: PropsType) {
 
   const selectCom = (com: comType) => {
     return (e: any) => {
+      if (!writable) return;
       e.stopPropagation();
       setSelectId(com.id);
       console.log(com);
@@ -191,14 +197,24 @@ export default function Index(props: PropsType) {
     <div className="flex flex-col canvasArea">
       <div className="h-12 bg-white flex justify-between items-center">
         <span className="ml-2">{props.pageName}</span>
-        <div>
-          <Button onClick={push} className="bg-emerald-500 mr-2" type="primary">
-            发布
-          </Button>
-          <Button onClick={showPageInfoSetting} className="mr-2" type="primary">
-            保存
-          </Button>
-        </div>
+        {writable && (
+          <div>
+            <Button
+              onClick={push}
+              className="bg-emerald-500 mr-2"
+              type="primary"
+            >
+              发布
+            </Button>
+            <Button
+              onClick={showPageInfoSetting}
+              className="mr-2"
+              type="primary"
+            >
+              保存
+            </Button>
+          </div>
+        )}
       </div>
       <div
         onDrop={onDrop}

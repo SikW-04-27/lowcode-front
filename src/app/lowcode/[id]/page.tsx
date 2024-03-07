@@ -24,9 +24,13 @@ export default function Page(props: PropsType) {
   }, []);
   return (
     <div className="flex flex-row">
-      <ComponentsArea />
-      <CanvasArea pageId={pageId} pageName={pageInfo?.pageName || ""} />
-      <ConfigurationArea />
+      {pageInfo?.writable && <ComponentsArea />}
+      <CanvasArea
+        pageId={pageId}
+        pageName={pageInfo?.pageName || ""}
+        writable={pageInfo?.writable || false}
+      />
+      {pageInfo?.writable && <ConfigurationArea />}
     </div>
   );
 }
