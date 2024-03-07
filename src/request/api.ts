@@ -7,7 +7,7 @@ export function createPage(data: any) {
   });
 }
 
-export function getAllPage(data?: any) {
+export function getAllPages(data?: any) {
   return get("pageInfo", data).then((res) => {
     return res.data;
   });
