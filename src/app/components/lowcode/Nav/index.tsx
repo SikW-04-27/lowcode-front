@@ -2,11 +2,12 @@
 import { Menu, MenuProps } from "antd";
 import "./index.css";
 import { useState } from "react";
+import { useRouter } from "next/navigation";
 
 const items: MenuProps["items"] = [
   {
-    label: "低代码",
-    key: "mail",
+    label: "主页",
+    key: "/",
   },
   {
     label: "我的",
@@ -15,11 +16,12 @@ const items: MenuProps["items"] = [
 ];
 
 export default function Index() {
-  const [current, setCurrent] = useState("mail");
+  const [current, setCurrent] = useState("/");
+  const router = useRouter();
 
   const onClick: MenuProps["onClick"] = (e) => {
-    console.log("click ", e);
     setCurrent(e.key);
+    router.push(e.key);
   };
   return (
     <div
