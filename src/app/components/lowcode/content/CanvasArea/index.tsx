@@ -10,6 +10,7 @@ import searchComFromComList from "@/common/searchComFromComList";
 import { Button } from "antd";
 import { removeOnePage, updatePageInfo } from "@/request/api";
 import PageInfoSetting from "@/app/components/modal/PageInfoSetting";
+import { CloudUploadOutlined, SettingOutlined } from "@ant-design/icons";
 
 interface Distance {
   startLeft: number | undefined;
@@ -203,6 +204,7 @@ export default function Index(props: PropsType) {
               onClick={push}
               className="bg-emerald-500 mr-2"
               type="primary"
+              icon={<CloudUploadOutlined />}
             >
               发布
             </Button>
@@ -210,8 +212,9 @@ export default function Index(props: PropsType) {
               onClick={showPageInfoSetting}
               className="mr-2"
               type="primary"
+              icon={<SettingOutlined />}
             >
-              保存
+              设置
             </Button>
           </div>
         )}
