@@ -1,6 +1,6 @@
 "use client";
 import "./index.css";
-import { Input, Tabs } from "antd";
+import { Button, Input, Tabs } from "antd";
 import type { TabsProps } from "antd";
 import attributeMap from "../../componentList/attributeMap";
 import { useState } from "react";
@@ -9,7 +9,9 @@ import useDispatch from "@/store/useDispatch";
 import { lowcodeAction } from "@/store/actionType";
 import { comType } from "@/common/type";
 import store from "@/store";
-import searchComFromComList from "@/common/searchComFromComList";
+import searchComFromComList, {
+  deleteComFromComList,
+} from "@/common/searchComFromComList";
 import styleMap from "../../componentList/styleMap";
 import CheckComponentDSL from "./components/CheckComponentDSL";
 
@@ -22,6 +24,12 @@ export default function Index() {
   const curSelectCom = curSelectComId
     ? searchComFromComList(comListTarget, curSelectComId)
     : undefined;
+
+  const deleteCom = (comId: string) => {
+    // 删除组件
+    const newComList = deleteComFromComList(comListTarget, comId);
+    dispatch({ type: lowcodeAction.updateComList, value: newComList });
+  };
   const getAttributePanel = () => {
     if (!curSelectCom) {
       console.log("warning: 在组件列表中找不到该选择元素");
@@ -33,6 +41,9 @@ export default function Index() {
       <div>
         <div className="attributeItem">
           <CheckComponentDSL />
+        </div>
+        <div className="attributeItem">
+          <Button onClick={() => deleteCom(curSelectCom.id)}>删除该组件</Button>
         </div>
 
         {comAttributeList.map((item, index) => {

@@ -13,9 +13,11 @@ import useDispatch from "@/store/useDispatch";
 import { comType } from "@/common/type";
 import { useState } from "react";
 import DSLPanel from "@/app/components/modal/DSLPanel";
+import { deleteComFromComList } from "@/common/searchComFromComList";
 
 export default function Index() {
   const { comList } = useDispatch();
+  const dispatch = store.dispatch;
   const [showDSL, setShowDSL] = useState(false);
   const [selectComId, setSelectComId] = useState("");
   const onDragStart = (name: string) => {
@@ -93,11 +95,16 @@ export default function Index() {
   ];
 
   const menuOnClick = (comId: string) => {
+    const comListTarget = JSON.parse(JSON.stringify(comList));
     return (menuItem: any) => {
       if (menuItem.key === "showDSL") {
         // 展示协议的弹窗
         setShowDSL(true);
         setSelectComId(comId);
+      } else if (menuItem.key === "deleteCom") {
+        // 删除组件
+        const newComList = deleteComFromComList(comListTarget, comId);
+        dispatch({ type: lowcodeAction.updateComList, value: newComList });
       }
     };
   };
