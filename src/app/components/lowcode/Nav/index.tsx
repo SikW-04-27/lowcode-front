@@ -11,7 +11,7 @@ const items: MenuProps["items"] = [
   },
   {
     label: "我的",
-    key: "user",
+    key: "/user",
   },
 ];
 

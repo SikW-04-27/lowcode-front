@@ -1,8 +1,8 @@
 "use client";
-import { Avatar, Button, Form, Input, Radio, Space } from "antd";
+import { Avatar, Button, Input, Radio, Space, message } from "antd";
 import { ReadOutlined, LockOutlined } from "@ant-design/icons";
 import { useState } from "react";
-import { createPage, updatePageInfo } from "@/request/api";
+import { createPage, getDSLWithTag, updatePageInfo } from "@/request/api";
 
 import { useRouter } from "next/navigation";
 import { PageInfo } from "@/common/type";
@@ -33,12 +33,26 @@ export default function BasePageInfoForm(props: PropsType) {
     pageInfo?.pageDescription || ""
   );
   const [isPublic, setIsPublic] = useState(pageInfo?.isPublic || false);
+  const [pageTag, setPageTag] = useState("");
+  const [pageDSL, setPageDSL] = useState([]);
+
+  const usePageTag = () => {
+    if (!pageTag) {
+      message.warning("请输入页面tag");
+      return;
+    }
+    getDSLWithTag(pageTag).then((res) => {
+      message.success("获取页面DSL成功");
+      setPageDSL(res);
+    });
+  };
 
   const confirmCreate = () => {
     createPage({
       pageName,
       pageDescription,
       isPublic,
+      pageDSL,
     }).then((res) => {
       const id = res.id;
       router.push(`/lowcode/${id}`);
@@ -90,9 +104,25 @@ export default function BasePageInfoForm(props: PropsType) {
             />
           </div>
         </div>
+        {!isModify ? (
+          <div className="mb-3 font-semibold">
+            <div className="text-sm mb-2">是否复制已有页面 （可选）</div>
+            <div className="flex">
+              <Input
+                placeholder="请在此输入页面tag"
+                onChange={(e) => setPageTag(e.target.value)}
+              />
+              <Button className="ml-6" onClick={usePageTag}>
+                引入页面
+              </Button>
+            </div>
+          </div>
+        ) : (
+          <></>
+        )}
 
         <div className="mb-3 font-semibold">
-          <div className="text-sm mb-2">页面描述</div>
+          <div className="text-sm mb-2">页面描述（可选）</div>
           <Input
             value={pageDescription}
             onChange={(e) => setPageDescription(e.target.value)}

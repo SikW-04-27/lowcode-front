@@ -72,3 +72,9 @@ export function updateUserInfo(data: any) {
     return res.data;
   });
 }
+
+export function getDSLWithTag(tag: string) {
+  return get(`pageInfo/getDSLWithTag/${tag}`).then((res) => {
+    return res.data;
+  });
+}

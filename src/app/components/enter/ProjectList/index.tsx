@@ -1,5 +1,5 @@
 import { PageInfo } from "@/common/type";
-import { Avatar, Card, Input, Pagination } from "antd";
+import { Avatar, Card, Input, Pagination, message } from "antd";
 import { EyeOutlined, CopyOutlined } from "@ant-design/icons";
 import { useRouter } from "next/navigation";
 import { getAllPages } from "@/request/api";
@@ -30,6 +30,17 @@ export default function ProjectList(props: PropsType) {
     router.push(`lowcode/${pageId}`);
   };
 
+  const copyPageTag = (pageTag: string) => {
+    navigator.clipboard
+      .writeText(pageTag)
+      .then(() => {
+        message.success(`复制成功: ${pageTag}`);
+      })
+      .catch((err) => {
+        message.success("复制失败");
+      });
+  };
+
   const debounceSearchAllPages = useDebounce(requestAllPages, 1000);
   const onChange = (e: any) => {
     const value = e.target.value;
@@ -56,7 +67,7 @@ export default function ProjectList(props: PropsType) {
         style={{ width: 250 }}
         actions={[
           <EyeOutlined onClick={() => toPageDetail(pageInfo.id)} key="eye" />,
-          <CopyOutlined key="copy" />,
+          <CopyOutlined onClick={() => copyPageTag(pageInfo.tag)} key="copy" />,
         ]}
       >
         <Card.Meta
