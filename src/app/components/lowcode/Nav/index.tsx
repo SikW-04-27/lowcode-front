@@ -8,6 +8,10 @@ const items: MenuProps["items"] = [
     label: "低代码",
     key: "mail",
   },
+  {
+    label: "我的",
+    key: "user",
+  },
 ];
 
 export default function Index() {

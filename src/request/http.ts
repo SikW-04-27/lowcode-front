@@ -19,11 +19,11 @@ axios.interceptors.request.use(
   (config) => {
     console.log(config);
 
-    const userInfo = localStorage.getItem("userInfo");
+    const token = localStorage.getItem("token");
     // config.data = JSON.stringify(config.data);
     config.headers = {
       "Content-Type": "application/json",
-      Authorization: userInfo ? JSON.parse(userInfo).token : "",
+      Authorization: token,
     };
     return config;
   },

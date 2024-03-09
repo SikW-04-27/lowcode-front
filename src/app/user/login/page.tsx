@@ -5,7 +5,10 @@ import { login } from "@/request/api";
 
 const onFinish = (values: any) => {
   login(values).then((res) => {
-    localStorage.setItem("userInfo", JSON.stringify(res));
+    console.log(res);
+
+    localStorage.setItem("userInfo", JSON.stringify(res.userInfo));
+    localStorage.setItem("token", res.token);
   });
 };
 

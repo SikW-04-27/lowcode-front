@@ -66,3 +66,9 @@ export function removeCollaborator(data: any) {
     return res.data;
   });
 }
+
+export function updateUserInfo(data: any) {
+  return post("user/updateUserInfo", data).then((res) => {
+    return res.data;
+  });
+}
