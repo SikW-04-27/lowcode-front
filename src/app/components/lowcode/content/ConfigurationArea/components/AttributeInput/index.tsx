@@ -1,8 +1,8 @@
 import { Input, Switch, Select, Button, ColorPicker } from "antd";
-import { useState } from "react";
+import { memo, useState } from "react";
 import SelectIcon from "@/app/components/modal/SelectIcon";
 
-export default function Index(props: any) {
+function AttributeInput(props: any) {
   const { onChange, type, defaultValue, options, curSelectCom, value, label } =
     props;
 
@@ -58,9 +58,15 @@ export default function Index(props: any) {
 
       case "modal": {
         return (
-          <Button onClick={() => setShowModal(true)} style={{ width: "120px" }}>
-            {label}
-          </Button>
+          <div>
+            <Button
+              onClick={() => setShowModal(true)}
+              style={{ width: "120px" }}
+            >
+              {label}
+            </Button>
+            <SelectIcon openModal={showModal} showModal={setShowModal} />
+          </div>
         );
       }
 
@@ -82,11 +88,7 @@ export default function Index(props: any) {
     }
   };
 
-  return (
-    <div>
-      {getAttributeInput()}
-
-      <SelectIcon openModal={showModal} showModal={setShowModal} />
-    </div>
-  );
+  return <div>{getAttributeInput()}</div>;
 }
+
+export default memo(AttributeInput);

@@ -4,9 +4,10 @@ import "./index.css";
 import { memo, useState } from "react";
 import useDispatch from "@/store/useDispatch";
 import { comType } from "@/common/type";
-import store from "@/store";
+import store, { initialStateType } from "@/store";
 import { lowcodeAction } from "@/store/actionType";
 import searchComFromComList from "@/common/searchComFromComList";
+import { useSelector } from "react-redux";
 
 interface propsType {
   openModal: boolean;
@@ -16,7 +17,10 @@ function SelectIconModal(props: propsType) {
   const dispatch = store.dispatch;
   const { openModal, showModal } = props;
   const [selectIcon, setSelectIcon] = useState("");
-  const { comList, curSelectComId } = useDispatch();
+  const comList = useSelector((state: initialStateType) => state.comList);
+  const curSelectComId = useSelector(
+    (state: initialStateType) => state.curSelectComId
+  );
   const comListTarget: comType[] = JSON.parse(JSON.stringify(comList));
   console.log(curSelectComId, comListTarget);
   const curSelectCom = searchComFromComList(

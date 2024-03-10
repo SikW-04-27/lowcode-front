@@ -17,8 +17,6 @@ axios.defaults.baseURL = "http://localhost:5000/";
  */
 axios.interceptors.request.use(
   (config) => {
-    console.log(config);
-
     const token = localStorage.getItem("token");
     // config.data = JSON.stringify(config.data);
     config.headers = {

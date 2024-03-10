@@ -3,20 +3,24 @@ import "./index.css";
 import { Button, Input, Tabs } from "antd";
 import type { TabsProps } from "antd";
 import attributeMap from "../../componentList/attributeMap";
-import { useState } from "react";
+import { memo, useState } from "react";
 import AttributeInput from "./components/AttributeInput";
 import useDispatch from "@/store/useDispatch";
 import { lowcodeAction } from "@/store/actionType";
 import { comType } from "@/common/type";
-import store from "@/store";
+import store, { initialStateType } from "@/store";
 import searchComFromComList, {
   deleteComFromComList,
 } from "@/common/searchComFromComList";
 import styleMap from "../../componentList/styleMap";
 import CheckComponentDSL from "./components/CheckComponentDSL";
+import { useSelector } from "react-redux";
 
-export default function Index() {
-  const { curSelectComId, comList } = useDispatch();
+function ConfigurationArea() {
+  const curSelectComId = useSelector(
+    (state: initialStateType) => state.curSelectComId
+  );
+  const comList = useSelector((state: initialStateType) => state.comList);
   const comListTarget: comType[] = JSON.parse(JSON.stringify(comList));
   const dispatch = store.dispatch;
 
@@ -30,6 +34,8 @@ export default function Index() {
     const newComList = deleteComFromComList(comListTarget, comId);
     dispatch({ type: lowcodeAction.updateComList, value: newComList });
   };
+
+  // 属性面板
   const getAttributePanel = () => {
     if (!curSelectCom) {
       console.log("warning: 在组件列表中找不到该选择元素");
@@ -150,14 +156,12 @@ export default function Index() {
       children: getStylePanel(),
     },
   ];
-  const [update, setUpdate] = useState({});
-  const onChange = (value: string) => {
-    setUpdate({ a: 123 });
-  };
 
   return (
     <div className="configurationArea">
-      <Tabs defaultActiveKey="1" items={items} onChange={onChange} />
+      <Tabs defaultActiveKey="1" items={items} />
     </div>
   );
 }
+
+export default memo(ConfigurationArea);

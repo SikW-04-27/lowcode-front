@@ -157,7 +157,6 @@ export default function Index(props: PropsType) {
       if (!writable) return;
       e.stopPropagation();
       setSelectId(com.id);
-      console.log("CanvasArea", com);
       dispatch({ type: lowcodeAction.updateSelectComId, value: com.id });
     };
   };
