@@ -1,23 +1,28 @@
 import { Modal } from "antd";
 import iconMap from "./iconMap";
 import "./index.css";
-import { useState } from "react";
+import { memo, useState } from "react";
 import useDispatch from "@/store/useDispatch";
 import { comType } from "@/common/type";
 import store from "@/store";
 import { lowcodeAction } from "@/store/actionType";
+import searchComFromComList from "@/common/searchComFromComList";
 
 interface propsType {
   openModal: boolean;
   showModal: (state: boolean) => void;
 }
-export default function SelectIconModal(props: propsType) {
+function SelectIconModal(props: propsType) {
   const dispatch = store.dispatch;
   const { openModal, showModal } = props;
   const [selectIcon, setSelectIcon] = useState("");
   const { comList, curSelectComId } = useDispatch();
   const comListTarget: comType[] = JSON.parse(JSON.stringify(comList));
-  const curSelectCom = comListTarget.find((item) => item.id === curSelectComId);
+  console.log(curSelectComId, comListTarget);
+  const curSelectCom = searchComFromComList(
+    comListTarget,
+    curSelectComId || ""
+  );
 
   const handleOk = () => {
     if (!curSelectCom) {
@@ -61,3 +66,5 @@ export default function SelectIconModal(props: propsType) {
     </div>
   );
 }
+
+export default memo(SelectIconModal);

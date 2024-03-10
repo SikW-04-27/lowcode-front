@@ -157,7 +157,7 @@ export default function Index(props: PropsType) {
       if (!writable) return;
       e.stopPropagation();
       setSelectId(com.id);
-      console.log(com);
+      console.log("CanvasArea", com);
       dispatch({ type: lowcodeAction.updateSelectComId, value: com.id });
     };
   };
@@ -189,6 +189,7 @@ export default function Index(props: PropsType) {
     });
   };
 
+  // 是否展示页面信息修改弹窗
   const [showPageInfo, setShowPageInfo] = useState(false);
   const showPageInfoSetting = () => {
     setShowPageInfo(true);
@@ -229,10 +230,7 @@ export default function Index(props: PropsType) {
           return getRenderTargetCom(com);
         })}
       </div>
-      <PageInfoSetting
-        isShow={showPageInfo}
-        onClose={() => setShowPageInfo(false)}
-      />
+      <PageInfoSetting isShow={showPageInfo} onClose={setShowPageInfo} />
     </div>
   );
 }
