@@ -121,7 +121,14 @@ export default function Index() {
                 menu={{ onClick: menuOnClick(item.id), items: dropItems }}
                 trigger={["contextMenu"]}
               >
-                <span>{`${item.name}_${item.id.slice(6)}`}</span>
+                <span
+                  onClick={() => {
+                    dispatch({
+                      type: lowcodeAction.updateSelectComId,
+                      value: item.id,
+                    });
+                  }}
+                >{`${item.name}_${item.id.slice(6)}`}</span>
               </Dropdown>
             </div>
           ),

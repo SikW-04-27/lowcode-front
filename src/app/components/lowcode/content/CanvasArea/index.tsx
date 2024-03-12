@@ -3,7 +3,7 @@ import { useRef, useState } from "react";
 import "./index.css";
 import * as components from "../../componentList";
 import useDispatch from "@/store/useDispatch";
-import store from "@/store";
+import store, { initialStateType } from "@/store";
 import { comType } from "@/common/type";
 import { lowcodeAction } from "@/store/actionType";
 import searchComFromComList from "@/common/searchComFromComList";
@@ -11,6 +11,7 @@ import { Button } from "antd";
 import { removeOnePage, updatePageInfo } from "@/request/api";
 import PageInfoSetting from "@/app/components/modal/PageInfoSetting";
 import { CloudUploadOutlined, SettingOutlined } from "@ant-design/icons";
+import { useSelector } from "react-redux";
 
 interface Distance {
   startLeft: number | undefined;
@@ -31,8 +32,10 @@ export default function Index(props: PropsType) {
   const writable = props.writable;
   // 当前正在拖拽的组件
   const [dragComId, setDragComId] = useState<string>("");
-  const [selectId, setSelectId] = useState<string>("");
-
+  // const [selectId, setSelectId] = useState<string>("");
+  const selectId = useSelector(
+    (state: initialStateType) => state.curSelectComId
+  );
   const { curCom, comList } = useDispatch();
   const comListTarget: comType[] = JSON.parse(JSON.stringify(comList));
   const distance = useRef<Distance>({
@@ -88,7 +91,7 @@ export default function Index(props: PropsType) {
       };
       comListTarget.push(com);
 
-      setSelectId(comId);
+      // setSelectId(comId);
       dispatch({ type: lowcodeAction.updateSelectComId, value: comId });
     }
     dispatch({ type: lowcodeAction.updateComList, value: comListTarget });
@@ -156,7 +159,7 @@ export default function Index(props: PropsType) {
     return (e: any) => {
       if (!writable) return;
       e.stopPropagation();
-      setSelectId(com.id);
+      // setSelectId(com.id);
       dispatch({ type: lowcodeAction.updateSelectComId, value: com.id });
     };
   };
