@@ -62,7 +62,7 @@ export default function Index() {
     {
       key: "containerCom",
       label: "容器组件",
-      children: renderComponent(["Form", "Card"]),
+      children: renderComponent(["Form", "Card", "View"]),
     },
     {
       key: "enterDataCom",

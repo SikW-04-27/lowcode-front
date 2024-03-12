@@ -98,7 +98,7 @@ export default function Index(props: PropsType) {
     return (e: any) => {
       if (!writable) return;
       const dragCom = searchComFromComList(comListTarget, dragComId);
-      if (com.name === "Form" || com.name === "Card") {
+      if (com.name === "Form" || com.name === "Card" || com.name === "View") {
         if (dragCom && dragCom !== com) {
           const index = comListTarget.findIndex(
             (item) => item.id === dragCom?.id

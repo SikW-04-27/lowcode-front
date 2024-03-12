@@ -16,6 +16,7 @@ import {
   InfoOutlined,
   FileImageOutlined,
   UploadOutlined,
+  BorderOutlined,
 } from "@ant-design/icons";
 
 interface ComponentIconMap {
@@ -46,6 +47,7 @@ const componentIconMap: ComponentIconMap = {
   Carousel: FileImageOutlined,
   Upload: UploadOutlined,
   Image: FileImageOutlined,
+  View: BorderOutlined,
 };
 
 const componentTextMap: ComponentTextMap = {
@@ -68,6 +70,7 @@ const componentTextMap: ComponentTextMap = {
   Carousel: "轮播图",
   Upload: "上传图片",
   Image: "图片",
+  View: "View盒子",
 };
 
 export { componentIconMap, componentTextMap };

@@ -11,6 +11,7 @@ import FloatButton from "./FloatButton";
 import Alert from "./Alert";
 import Progress from "./Progress";
 import Tag from "./Tag";
+import View from "./View";
 
 export {
   Input,
@@ -26,4 +27,5 @@ export {
   Alert,
   Progress,
   Tag,
+  View,
 };

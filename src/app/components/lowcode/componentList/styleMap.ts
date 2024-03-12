@@ -7,6 +7,7 @@ import iconStyle from "./Icon/style";
 import inputStyle from "./Input/style";
 import progressStyle from "./Progress/style";
 import tagStyle from "./Tag/style";
+import viewStyle from "./View/style";
 import { ComStyle } from "./commonType";
 
 interface StyleMap {
@@ -23,6 +24,7 @@ const styleMap: StyleMap = {
   Alert: alertStyle,
   Progress: progressStyle,
   Tag: tagStyle,
+  View: viewStyle,
 };
 
 export default styleMap;

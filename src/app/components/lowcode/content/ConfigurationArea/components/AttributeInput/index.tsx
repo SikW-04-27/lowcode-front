@@ -1,6 +1,7 @@
 import { Input, Switch, Select, Button, ColorPicker } from "antd";
 import { memo, useState } from "react";
 import SelectIcon from "@/app/components/modal/SelectIcon";
+import SizeInput from "./AttributeAtomInputs/SizeInput";
 
 function AttributeInput(props: any) {
   const { onChange, type, defaultValue, options, curSelectCom, value, label } =
@@ -32,7 +33,11 @@ function AttributeInput(props: any) {
       case "select": {
         return (
           <Select
-            value={curSelectCom[value] || defaultValue}
+            value={
+              curSelectCom?.configStyle?.[value] ||
+              curSelectCom[value] ||
+              defaultValue
+            }
             style={{ width: "120px" }}
             options={options}
             defaultValue={defaultValue}
@@ -82,6 +87,17 @@ function AttributeInput(props: any) {
             style={{ width: "120px" }}
             defaultValue={defaultValue}
             onChangeComplete={onChange}
+          />
+        );
+      }
+
+      // TODO：限制单位
+      case "size": {
+        return (
+          <SizeInput
+            value={value}
+            onChange={onChange}
+            curSelectCom={curSelectCom}
           />
         );
       }

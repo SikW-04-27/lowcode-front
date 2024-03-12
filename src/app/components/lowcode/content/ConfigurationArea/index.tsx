@@ -77,7 +77,7 @@ function ConfigurationArea() {
       <div>
         {styleList.map((item, index) => {
           return (
-            <div key={index} className="attributeItem">
+            <div key={`${index}_${curSelectCom?.id}`} className="attributeItem">
               <label className="attributeLabel">{item.label}</label>
               <div className="attributeItemValue">
                 <AttributeInput
@@ -94,6 +94,8 @@ function ConfigurationArea() {
   };
 
   const changeComAttribute = (value: string) => {
+    console.log(111, value);
+
     return (e: any) => {
       let attribute = e;
       if (typeof e === "object") {
@@ -122,7 +124,7 @@ function ConfigurationArea() {
         }
       }
 
-      if (["width", "height", "borderWidth", "fontSize"].includes(value)) {
+      if (["borderWidth", "fontSize"].includes(value)) {
         attribute += "px";
       }
       if (!curSelectCom) {
