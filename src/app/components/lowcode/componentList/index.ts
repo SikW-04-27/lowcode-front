@@ -12,6 +12,7 @@ import Alert from "./Alert";
 import Progress from "./Progress";
 import Tag from "./Tag";
 import View from "./View";
+import Text from "./Text";
 
 export {
   Input,
@@ -28,4 +29,5 @@ export {
   Progress,
   Tag,
   View,
+  Text,
 };

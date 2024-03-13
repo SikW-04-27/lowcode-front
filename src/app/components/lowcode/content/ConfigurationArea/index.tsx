@@ -94,8 +94,6 @@ function ConfigurationArea() {
   };
 
   const changeComAttribute = (value: string) => {
-    console.log(111, value);
-
     return (e: any) => {
       let attribute = e;
       if (typeof e === "object") {

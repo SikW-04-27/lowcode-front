@@ -17,6 +17,7 @@ import {
   FileImageOutlined,
   UploadOutlined,
   BorderOutlined,
+  FontSizeOutlined,
 } from "@ant-design/icons";
 
 interface ComponentIconMap {
@@ -48,6 +49,7 @@ const componentIconMap: ComponentIconMap = {
   Upload: UploadOutlined,
   Image: FileImageOutlined,
   View: BorderOutlined,
+  Text: FontSizeOutlined,
 };
 
 const componentTextMap: ComponentTextMap = {
@@ -71,6 +73,7 @@ const componentTextMap: ComponentTextMap = {
   Upload: "上传图片",
   Image: "图片",
   View: "View盒子",
+  Text: "Text",
 };
 
 export { componentIconMap, componentTextMap };

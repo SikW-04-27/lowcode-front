@@ -11,6 +11,7 @@ import radioAttribute from "./Radio/attribute";
 import rateAttribute from "./Rate/attribute";
 import switchAttribute from "./Switch/attribute";
 import tagAttribute from "./Tag/attribute";
+import textAttribute from "./Text/attribute";
 import { ComAttribute } from "./commonType";
 
 interface AttributeMap {
@@ -31,6 +32,7 @@ const attributeMap: AttributeMap = {
   Alert: alertAttribute,
   Progress: progressAttribute,
   Tag: tagAttribute,
+  Text: textAttribute,
 };
 
 export default attributeMap;
