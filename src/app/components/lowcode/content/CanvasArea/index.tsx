@@ -38,6 +38,7 @@ export default function Index(props: PropsType) {
   );
   const { curCom, comList } = useDispatch();
   const comListTarget: comType[] = JSON.parse(JSON.stringify(comList));
+
   const distance = useRef<Distance>({
     startLeft: void 0,
     startTop: void 0,
@@ -167,7 +168,12 @@ export default function Index(props: PropsType) {
   const getRenderTargetCom = (com: comType) => {
     const Com = components[com.name as keyof typeof components];
     return (
-      <div onDrop={onDropContainer(com)} key={com.id} onClick={selectCom(com)}>
+      <div
+        className="comComtainer"
+        onDrop={onDropContainer(com)}
+        key={com.id}
+        onClick={selectCom(com)}
+      >
         <div
           draggable
           onDragStart={onDragStart(com)}

@@ -15,7 +15,7 @@ export default function Index(props: PropsType) {
         title={caption || ""}
         hoverable={hoverable}
         size={size}
-        style={{ width: "300px", height: "300px", ...configStyle }}
+        style={{ width: "300px", height: "auto", ...configStyle }}
       >
         {children &&
           children.map((item: any) => {

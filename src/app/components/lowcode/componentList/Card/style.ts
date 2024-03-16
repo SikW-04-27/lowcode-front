@@ -3,12 +3,12 @@ const cardStyle: ComStyle[] = [
   {
     label: "设置宽度",
     value: "width",
-    type: "number",
+    type: "size",
   },
   {
     label: "设置高度",
     value: "height",
-    type: "number",
+    type: "size",
   },
   {
     label: "背景颜色",

@@ -4,6 +4,8 @@ import "./globals.css";
 import Nav from "./components/lowcode/Nav";
 import { Provider } from "react-redux";
 import store from "@/store";
+import { AntdRegistry } from "@ant-design/nextjs-registry";
+import { StyleProvider } from "@ant-design/cssinjs";
 
 // const inter = Inter({ subsets: ["latin"] });
 
@@ -14,11 +16,13 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en">
-      <body className="m-0">
+      <body style={{ margin: 0 }} id="app">
         <Provider store={store}>
           <div className="flex h-screen flex-col">
-            <Nav />
-            {children}
+            <AntdRegistry>
+              <Nav />
+              <StyleProvider hashPriority="high">{children}</StyleProvider>
+            </AntdRegistry>
           </div>
         </Provider>
       </body>
