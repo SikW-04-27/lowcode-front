@@ -1,6 +1,7 @@
 import alertStyle from "./Alert/style";
 import buttonStyle from "./Button/style";
 import cardStyle from "./Card/style";
+import carouselStyle from "./Carousel/style";
 import floatButtonStyle from "./FloatButton/style";
 import formStyle from "./Form/style";
 import iconStyle from "./Icon/style";
@@ -27,6 +28,7 @@ const styleMap: StyleMap = {
   Tag: tagStyle,
   View: viewStyle,
   Text: textStyle,
+  Carousel: carouselStyle,
 };
 
 export default styleMap;

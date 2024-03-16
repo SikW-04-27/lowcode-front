@@ -1,6 +1,7 @@
 import alertAttribute from "./Alert/attribute";
 import buttonAttribute from "./Button/attribute";
 import cardAttribute from "./Card/attribute";
+import carouselAttribute from "./Carousel/attribute";
 import checkboxAttribute from "./Checkbox/attribute";
 import floatButtonAttribute from "./FloatButton/attribute";
 import formAttribute from "./Form/attribute";
@@ -33,6 +34,7 @@ const attributeMap: AttributeMap = {
   Progress: progressAttribute,
   Tag: tagAttribute,
   Text: textAttribute,
+  Carousel: carouselAttribute,
 };
 
 export default attributeMap;

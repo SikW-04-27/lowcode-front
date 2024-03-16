@@ -13,6 +13,7 @@ import Progress from "./Progress";
 import Tag from "./Tag";
 import View from "./View";
 import Text from "./Text";
+import Carousel from "./Carousel";
 
 export {
   Input,
@@ -30,4 +31,5 @@ export {
   Tag,
   View,
   Text,
+  Carousel,
 };

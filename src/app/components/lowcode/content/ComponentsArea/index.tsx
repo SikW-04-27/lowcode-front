@@ -74,6 +74,7 @@ export default function Index() {
         "Rate",
         "Switch",
         "Tag",
+        "Carousel",
       ]),
     },
     {

@@ -99,6 +99,8 @@ function ConfigurationArea() {
       if (typeof e === "object") {
         if (["strokeColor", "tagColor"].includes(value)) {
           attribute = e.toHexString();
+        } else if (["images"].includes(value)) {
+          attribute = e;
         } else {
           attribute = e.target.value;
         }
@@ -107,6 +109,8 @@ function ConfigurationArea() {
         throw new Error("找不到选中的元素");
       }
       curSelectCom[value] = attribute;
+      console.log(curSelectCom[value]);
+
       dispatch({ type: lowcodeAction.updateComList, value: comListTarget });
     };
   };

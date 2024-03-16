@@ -2,6 +2,7 @@ import { Input, Switch, Select, Button, ColorPicker } from "antd";
 import { memo, useState } from "react";
 import SelectIcon from "@/app/components/modal/SelectIcon";
 import SizeInput from "./AttributeAtomInputs/SizeInput";
+import ImagesUpload from "./AttributeAtomInputs/ImagesUpload";
 
 function AttributeInput(props: any) {
   const { onChange, type, defaultValue, options, curSelectCom, value, label } =
@@ -98,6 +99,16 @@ function AttributeInput(props: any) {
             value={value}
             onChange={onChange}
             curSelectCom={curSelectCom}
+          />
+        );
+      }
+
+      case "imagesUpload": {
+        return (
+          <ImagesUpload
+            curSelectCom={curSelectCom}
+            onChange={onChange}
+            value={value}
           />
         );
       }
