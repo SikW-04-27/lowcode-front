@@ -8,7 +8,8 @@ interface PropsType extends ComponentCommonProps {
   size?: "default" | "small";
 }
 export default function Index(props: PropsType) {
-  const { children, caption, hoverable, size, configStyle } = props;
+  const { children, caption, hoverable, size, configStyle = {} } = props;
+  const { bodyPadding = "0px", headerPadding = "0px" } = configStyle;
   return (
     <div>
       <Card
@@ -16,6 +17,14 @@ export default function Index(props: PropsType) {
         hoverable={hoverable}
         size={size}
         style={{ width: "300px", height: "auto", ...configStyle }}
+        styles={{
+          header: {
+            padding: headerPadding,
+          },
+          body: {
+            padding: bodyPadding,
+          },
+        }}
       >
         {children &&
           children.map((item: any) => {

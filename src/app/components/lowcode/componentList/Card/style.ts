@@ -16,6 +16,16 @@ const cardStyle: ComStyle[] = [
     type: "color",
   },
   {
+    label: "header内边距",
+    value: "headerPadding",
+    type: "size",
+  },
+  {
+    label: "body内边距",
+    value: "bodyPadding",
+    type: "size",
+  },
+  {
     label: "边框宽度",
     value: "borderWidth",
     type: "number",
