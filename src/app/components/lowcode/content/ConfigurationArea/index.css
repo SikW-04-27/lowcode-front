@@ -1,5 +1,6 @@
 .configurationArea {
   width: 20%;
+  padding-left: 10px;
   /* position: absolute;
   right: 0;
   top: 10%; */
@@ -7,13 +8,13 @@
   /* height: 90%; */
 }
 .attributeItem {
-  width: 200px;
+  /* width: 200px; */
   height: 60px;
   display: flex;
-  justify-content: space-between;
+  /* justify-content: space-between; */
 }
 .attributeLabel {
-  width: 200px;
+  min-width: 100px;
   margin-top: 5px;
   margin-right: 15px;
   white-space: nowrap; /* 防止文字换行 */
