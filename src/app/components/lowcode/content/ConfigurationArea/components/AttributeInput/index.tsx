@@ -3,6 +3,7 @@ import { memo, useState } from "react";
 import SelectIcon from "@/app/components/modal/SelectIcon";
 import SizeInput from "./AttributeAtomInputs/SizeInput";
 import ImagesUpload from "./AttributeAtomInputs/ImagesUpload";
+import SpacingInput from "./AttributeAtomInputs/SpacingInput";
 
 function AttributeInput(props: any) {
   const { onChange, type, defaultValue, options, curSelectCom, value, label } =
@@ -109,6 +110,16 @@ function AttributeInput(props: any) {
             curSelectCom={curSelectCom}
             onChange={onChange}
             value={value}
+          />
+        );
+      }
+
+      case "spacing": {
+        return (
+          <SpacingInput
+            value={value}
+            onChange={onChange}
+            curSelectCom={curSelectCom}
           />
         );
       }

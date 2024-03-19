@@ -49,7 +49,6 @@ function SizeInput(props: PropsType) {
     }
   };
 
-  // TODO: 并且需要给padding定制一个输入
   const sizeUnits = (
     <Select defaultValue="%" value={unit} onChange={changeUnits}>
       <Select.Option value="%">%</Select.Option>
