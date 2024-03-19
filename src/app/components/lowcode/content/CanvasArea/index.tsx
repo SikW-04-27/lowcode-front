@@ -6,7 +6,9 @@ import useDispatch from "@/store/useDispatch";
 import store, { initialStateType } from "@/store";
 import { comType } from "@/common/type";
 import { lowcodeAction } from "@/store/actionType";
-import searchComFromComList from "@/common/searchComFromComList";
+import searchComFromComList, {
+  deleteComFromComList,
+} from "@/common/searchComFromComList";
 import { Button } from "antd";
 import { removeOnePage, updatePageInfo } from "@/request/api";
 import PageInfoSetting from "@/app/components/modal/PageInfoSetting";
@@ -104,11 +106,9 @@ export default function Index(props: PropsType) {
       const dragCom = searchComFromComList(comListTarget, dragComId);
       if (com.name === "Form" || com.name === "Card" || com.name === "View") {
         if (dragCom && dragCom !== com) {
-          const index = comListTarget.findIndex(
-            (item) => item.id === dragCom?.id
-          );
-          if (index > -1) {
-            comListTarget.splice(index, 1);
+          const existCom = searchComFromComList(comListTarget, dragCom.id);
+          if (existCom) {
+            deleteComFromComList(comListTarget, existCom.id);
           }
           if (!com.children) {
             com.children = [];
@@ -153,6 +153,7 @@ export default function Index(props: PropsType) {
       // 记录开始位置
       distance.current.startLeft = e.clientX;
       distance.current.startTop = e.clientY;
+      e.stopPropagation();
     };
   };
 

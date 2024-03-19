@@ -9,6 +9,7 @@ interface PropsType {
 
 // 切割数字和单位
 function splitValueAndUnit(valueWithUnit: string) {
+  if (valueWithUnit === "auto") return { num: "", numUnit: "auto" };
   // 使用正则表达式匹配数字和单位
   const match = valueWithUnit.match(/^([0-9.]+)(\D+)$/);
 
@@ -25,7 +26,7 @@ function splitValueAndUnit(valueWithUnit: string) {
 function SizeInput(props: PropsType) {
   const { curSelectCom, value, onChange } = props;
   const { num, numUnit } = splitValueAndUnit(
-    curSelectCom?.configStyle?.[value] || curSelectCom[value] || "0px"
+    curSelectCom?.configStyle?.[value] || curSelectCom[value] || "auto"
   );
 
   const [unit, setUnit] = useState(numUnit);

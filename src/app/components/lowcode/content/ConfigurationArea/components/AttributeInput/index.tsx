@@ -42,7 +42,6 @@ function AttributeInput(props: any) {
             }
             style={{ width: "120px" }}
             options={options}
-            defaultValue={defaultValue}
             onChange={onChange}
           ></Select>
         );
