@@ -32,6 +32,11 @@ function SizeInput(props: PropsType) {
   const [inputValue, setInputValue] = useState(+num);
   const changeUnits = (e: string) => {
     setUnit(e);
+    if (e === "auto") {
+      onChange("auto");
+    } else {
+      onChange(`${inputValue}${e}`);
+    }
   };
   const changeInput = (e: number | null) => {
     const attribute = e;
@@ -43,14 +48,18 @@ function SizeInput(props: PropsType) {
       onChange(`${attribute}${unit}`);
     }
   };
+
+  // TODO: 并且需要给padding定制一个输入
   const sizeUnits = (
     <Select defaultValue="%" value={unit} onChange={changeUnits}>
       <Select.Option value="%">%</Select.Option>
       <Select.Option value="px">px</Select.Option>
+      <Select.Option value="auto">auto</Select.Option>
     </Select>
   );
   return (
     <InputNumber
+      disabled={unit === "auto"}
       style={{ width: "120px" }}
       value={inputValue}
       addonAfter={sizeUnits}
