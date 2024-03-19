@@ -6,7 +6,6 @@ import { PageInfo } from "@/common/type";
 import { getOnePage } from "@/request/api";
 import store, { initialStateType } from "@/store";
 import { lowcodeAction } from "@/store/actionType";
-import useDispatch from "@/store/useDispatch";
 import { Spin } from "antd";
 import { memo, useEffect, useState } from "react";
 import { useSelector } from "react-redux";

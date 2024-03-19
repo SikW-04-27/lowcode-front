@@ -2,7 +2,6 @@
 import "./index.css";
 import { Button, Input, Tabs } from "antd";
 import type { TabsProps } from "antd";
-import attributeMap from "../../componentList/attributeMap";
 import { memo, useState } from "react";
 import AttributeInput from "./components/AttributeInput";
 import useDispatch from "@/store/useDispatch";
@@ -12,7 +11,7 @@ import store, { initialStateType } from "@/store";
 import searchComFromComList, {
   deleteComFromComList,
 } from "@/common/searchComFromComList";
-import styleMap from "../../componentList/styleMap";
+import { styleMap, attributeMap } from "lowcode-component-library";
 import CheckComponentDSL from "./components/CheckComponentDSL";
 import { useSelector } from "react-redux";
 

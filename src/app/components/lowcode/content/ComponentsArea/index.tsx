@@ -2,11 +2,12 @@
 import "./index.css";
 import { Collapse, Dropdown, Tabs, Tree } from "antd";
 import type { CollapseProps, TabsProps } from "antd";
-import * as components from "../../componentList";
 import {
+  componentList as components,
   componentIconMap,
   componentTextMap,
-} from "../../componentList/componentsPropsMap";
+} from "lowcode-component-library";
+
 import store from "@/store";
 import { lowcodeAction } from "@/store/actionType";
 import useDispatch from "@/store/useDispatch";

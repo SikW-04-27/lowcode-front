@@ -1,7 +1,7 @@
 "use client";
 import { useRef, useState } from "react";
 import "./index.css";
-import * as components from "../../componentList";
+import { componentList as components } from "lowcode-component-library";
 import useDispatch from "@/store/useDispatch";
 import store, { initialStateType } from "@/store";
 import { comType } from "@/common/type";
