@@ -38,7 +38,7 @@ export default function Index(props: PropsType) {
   const selectId = useSelector(
     (state: initialStateType) => state.curSelectComId
   );
-  const { curCom, comList } = useDispatch();
+  const { curCom, comList, injectCode } = useDispatch();
   const comListTarget: comType[] = JSON.parse(JSON.stringify(comList));
 
   const distance = useRef<Distance>({
@@ -181,7 +181,7 @@ export default function Index(props: PropsType) {
           className={com.id === selectId ? "selectCom" : ""}
           style={com.style}
         >
-          <Com {...com}>
+          <Com {...com} injection={injectCode}>
             {com.children &&
               com.children.map((item) => {
                 return getRenderTargetCom(item);

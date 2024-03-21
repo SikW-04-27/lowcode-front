@@ -15,6 +15,8 @@ import { comType } from "@/common/type";
 import { useState } from "react";
 import DSLPanel from "@/app/components/modal/DSLPanel";
 import { deleteComFromComList } from "@/common/searchComFromComList";
+import { Typography } from "antd";
+import InjectionCode from "./components/InjectionCode";
 
 export default function Index() {
   const { comList } = useDispatch();
@@ -178,6 +180,15 @@ export default function Index() {
         </div>
       ),
       children: getTreeList(),
+    },
+    {
+      key: "injection",
+      label: (
+        <div style={{ fontSize: "18px", width: "100px", textAlign: "center" }}>
+          注入
+        </div>
+      ),
+      children: <InjectionCode />,
     },
   ];
 

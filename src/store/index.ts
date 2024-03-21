@@ -7,6 +7,7 @@ export interface initialStateType {
   curCom: undefined | string;
   curSelectComId: string | undefined;
   pageInfo: PageInfo | null;
+  injectCode: any;
 }
 
 const initialState: initialStateType = {
@@ -14,6 +15,7 @@ const initialState: initialStateType = {
   curCom: void 0,
   curSelectComId: void 0,
   pageInfo: null,
+  injectCode: { data: { info: { title: "广州" } } },
 };
 
 const reducer = (state: any = initialState, action: any) => {
@@ -29,6 +31,9 @@ const reducer = (state: any = initialState, action: any) => {
     }
     case lowcodeAction.updatePageInfo: {
       return { ...state, pageInfo: action.value };
+    }
+    case lowcodeAction.updateInjectCode: {
+      return { ...state, injectCode: action.value };
     }
     default: {
       return state;

@@ -3,6 +3,7 @@ const lowcodeAction = {
   updateComList: "updateComList",
   updateSelectComId: "updateSelectComId",
   updatePageInfo: "updatePageInfo",
+  updateInjectCode: "updateInjectCode",
 };
 
 export { lowcodeAction };

@@ -55,7 +55,7 @@ function ConfigurationArea() {
           return (
             <div key={index} className="attributeItem">
               <label className="attributeLabel">{item.label}</label>
-              <div className="attributeItemValue">
+              <div className="flex">
                 <AttributeInput
                   curSelectCom={curSelectCom}
                   {...item}
@@ -96,7 +96,9 @@ function ConfigurationArea() {
     return (e: any) => {
       let attribute = e;
       if (typeof e === "object") {
-        if (["strokeColor", "tagColor"].includes(value)) {
+        if (e.type === "dynamic") {
+          attribute = e;
+        } else if (["strokeColor", "tagColor"].includes(value)) {
           attribute = e.toHexString();
         } else if (["images"].includes(value)) {
           attribute = e;

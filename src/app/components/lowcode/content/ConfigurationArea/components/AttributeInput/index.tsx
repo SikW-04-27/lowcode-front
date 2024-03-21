@@ -4,12 +4,17 @@ import SelectIcon from "@/app/components/modal/SelectIcon";
 import SizeInput from "./AttributeAtomInputs/SizeInput";
 import ImagesUpload from "./AttributeAtomInputs/ImagesUpload";
 import SpacingInput from "./AttributeAtomInputs/SpacingInput";
+import { ApiOutlined } from "@ant-design/icons";
+import DynamicAttribute from "./DynamicAttribute";
 
 function AttributeInput(props: any) {
   const { onChange, type, defaultValue, options, curSelectCom, value, label } =
     props;
 
   const [showModal, setShowModal] = useState(false);
+  const [isDynamic, setDynamic] = useState(
+    type === "event" || curSelectCom[value]?.type === "dynamic"
+  );
 
   const getAttributeInput = () => {
     switch (type) {
@@ -125,7 +130,24 @@ function AttributeInput(props: any) {
     }
   };
 
-  return <div>{getAttributeInput()}</div>;
+  return (
+    <div className="flex">
+      {isDynamic ? (
+        <DynamicAttribute
+          value={value}
+          onChange={onChange}
+          curSelectCom={curSelectCom}
+        />
+      ) : (
+        getAttributeInput()
+      )}
+      {type !== "event" ? (
+        <ApiOutlined className="ml-2" onClick={() => setDynamic(!isDynamic)} />
+      ) : (
+        <></>
+      )}
+    </div>
+  );
 }
 
 export default memo(AttributeInput);
