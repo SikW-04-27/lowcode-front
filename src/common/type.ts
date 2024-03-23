@@ -23,6 +23,7 @@ export interface PageInfo {
   isPublic: boolean;
   pageDSL: any;
   tag: string;
+  injection: string;
 
   writable?: boolean;
 }

@@ -10,7 +10,7 @@ import searchComFromComList, {
   deleteComFromComList,
 } from "@/common/searchComFromComList";
 import { Button } from "antd";
-import { removeOnePage, updatePageInfo } from "@/request/api";
+import { updatePageInfo } from "@/request/api";
 import PageInfoSetting from "@/app/components/modal/PageInfoSetting";
 import { CloudUploadOutlined, SettingOutlined } from "@ant-design/icons";
 import { useSelector } from "react-redux";
@@ -63,6 +63,7 @@ export default function Index(props: PropsType) {
       dragCom.style = {
         ...dragCom.style,
         left:
+          // todo: 此处如果拖拽的不是外层元素，会报错
           parseInt(dragCom.style.left) +
           (e.clientX - (distance.current.startLeft || 0)) +
           "px",

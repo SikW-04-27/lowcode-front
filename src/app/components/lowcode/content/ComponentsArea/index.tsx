@@ -15,10 +15,13 @@ import { comType } from "@/common/type";
 import { useState } from "react";
 import DSLPanel from "@/app/components/modal/DSLPanel";
 import { deleteComFromComList } from "@/common/searchComFromComList";
-import { Typography } from "antd";
 import InjectionCode from "./components/InjectionCode";
 
-export default function Index() {
+interface PropsType {
+  pageId: string;
+}
+export default function Index(props: PropsType) {
+  const { pageId } = props;
   const { comList } = useDispatch();
   const dispatch = store.dispatch;
   const [showDSL, setShowDSL] = useState(false);
@@ -188,7 +191,7 @@ export default function Index() {
           注入
         </div>
       ),
-      children: <InjectionCode />,
+      children: <InjectionCode pageId={pageId} />,
     },
   ];
 

@@ -20,8 +20,17 @@ function Page(props: PropsType) {
   const [loading, setLoading] = useState(true);
   useEffect(() => {
     getOnePage(pageId).then((res: PageInfo) => {
+      let injectCode = {};
+      try {
+        // 执行数据库的injection字段，并将返回的对象存入redux的injectCode
+        injectCode = eval(res.injection);
+      } catch {
+        console.warn("解析数据库的injectionCode失败");
+      }
+
       dispatch({ type: lowcodeAction.updateComList, value: res.pageDSL || [] });
       dispatch({ type: lowcodeAction.updatePageInfo, value: res });
+      dispatch({ type: lowcodeAction.updateInjectCode, value: injectCode });
       setLoading(false);
     });
   }, []);
@@ -31,7 +40,7 @@ function Page(props: PropsType) {
         <Spin className="mt-32" />
       ) : (
         <>
-          {pageInfo?.writable && <ComponentsArea />}
+          {pageInfo?.writable && <ComponentsArea pageId={pageId} />}
           <CanvasArea
             pageId={pageId}
             pageName={pageInfo?.pageName || ""}
