@@ -4,16 +4,17 @@ import "./index.css";
 import { componentList as components } from "lowcode-component-library";
 import useDispatch from "@/store/useDispatch";
 import store, { initialStateType } from "@/store";
-import { comType } from "@/common/type";
+import { PageInfo, comType } from "@/common/type";
 import { lowcodeAction } from "@/store/actionType";
 import searchComFromComList, {
   deleteComFromComList,
 } from "@/common/searchComFromComList";
 import { Button } from "antd";
-import { updatePageInfo } from "@/request/api";
+import { getOnePage, updatePageInfo } from "@/request/api";
 import PageInfoSetting from "@/app/components/modal/PageInfoSetting";
 import { CloudUploadOutlined, SettingOutlined } from "@ant-design/icons";
 import { useSelector } from "react-redux";
+import DSLDiff from "@/app/components/modal/DSLDiff";
 
 interface Distance {
   startLeft: number | undefined;
@@ -38,7 +39,7 @@ export default function Index(props: PropsType) {
   const selectId = useSelector(
     (state: initialStateType) => state.curSelectComId
   );
-  const { curCom, comList, injectCode } = useDispatch();
+  const { curCom, comList, injectCode, pageInfo } = useDispatch();
   const comListTarget: comType[] = JSON.parse(JSON.stringify(comList));
 
   const distance = useRef<Distance>({
@@ -193,9 +194,27 @@ export default function Index(props: PropsType) {
     );
   };
 
+  const [showDSLDiff, setShowDSLDiff] = useState(false);
+  const [lastestPageDSLStr, setLastestPageDSLStr] = useState("");
+
   const push = () => {
-    updatePageInfo(+pageId, { pageDSL: comListTarget }).then((res) => {
-      console.log(res);
+    // 获取当前线上是否有人修改页面
+    getOnePage(pageId).then((res: PageInfo) => {
+      const lastestPageDSL = res.pageDSL;
+      const tempLastestPageDSLStr = JSON.stringify(lastestPageDSL);
+      const originPageDSL = pageInfo?.pageDSL;
+      const originPageDSLStr = JSON.stringify(originPageDSL);
+      if (tempLastestPageDSLStr !== originPageDSLStr) {
+        // 说明线上有人更新过页面，需要检查冲突
+        setLastestPageDSLStr(JSON.stringify(lastestPageDSL, null, 2));
+        setShowDSLDiff(true);
+      } else {
+        // 说明线上没有更新过页面，可以提交
+        updatePageInfo(+pageId, { pageDSL: comListTarget }).then((res) => {
+          // TODO: 需要更新最新的pageInfo
+          console.log(res);
+        });
+      }
     });
   };
 
@@ -241,6 +260,11 @@ export default function Index(props: PropsType) {
         })}
       </div>
       <PageInfoSetting isShow={showPageInfo} onClose={setShowPageInfo} />
+      <DSLDiff
+        showDSLDiff={showDSLDiff}
+        setShowDSLDiff={setShowDSLDiff}
+        lastestPageDSLStr={lastestPageDSLStr}
+      ></DSLDiff>
     </div>
   );
 }
