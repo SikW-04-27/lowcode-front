@@ -49,7 +49,6 @@ export default function InjectionCode(props: PropsType) {
         theme="light"
         extensions={[javascript()]}
         value={value}
-        height="200px"
         onChange={onChange}
       />
     </div>
