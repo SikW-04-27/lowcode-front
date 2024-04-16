@@ -41,22 +41,35 @@ export default function BasePageInfoForm(props: PropsType) {
       message.warning("请输入页面tag");
       return;
     }
-    getDSLWithTag(pageTag).then((res) => {
-      message.success("获取页面DSL成功");
-      setPageDSL(res);
-    });
+    getDSLWithTag(pageTag)
+      .then((res) => {
+        message.success("获取页面DSL成功");
+        setPageDSL(res);
+      })
+      .catch((err) => {
+        message.error(err.message || "获取页面DSL失败");
+      });
   };
 
   const confirmCreate = () => {
+    if (!pageName) {
+      message.error("请输入页面名字");
+      return;
+    }
     createPage({
       pageName,
       pageDescription,
       isPublic,
       pageDSL,
-    }).then((res) => {
-      const id = res.id;
-      router.push(`/lowcode/${id}`);
-    });
+    })
+      .then((res) => {
+        const id = res.id;
+        message.success("创建成功,正在为您跳转...");
+        router.push(`/lowcode/${id}`);
+      })
+      .catch((err) => {
+        message.error(err.message || "创建失败");
+      });
   };
 
   const confirmModify = () => {
