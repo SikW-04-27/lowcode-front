@@ -1,9 +1,17 @@
 "use client";
 import { updateUserInfo } from "@/request/api";
-import { FileType, beforeUpload, getBase64 } from "@/utils/uploadUtils";
-import { Avatar, Button, Form, Input, Upload, UploadProps } from "antd";
+import {
+  Avatar,
+  Button,
+  Form,
+  Input,
+  Upload,
+  UploadProps,
+  message,
+} from "antd";
 import { useState } from "react";
 import { PlusOutlined, LoadingOutlined } from "@ant-design/icons";
+import { FileType, avatarUploadUtils } from "@/common/uploadUtils";
 
 type FieldType = {
   userName: string;
@@ -21,12 +29,16 @@ export default function UserInfo() {
 
   // 确认更新用户信息
   const confirmUpdate = (form: FieldType) => {
-    updateUserInfo(form).then((res) => {
-      const userInfo = JSON.stringify(res);
-      localStorage.setItem("userInfo", userInfo);
-      setUserInfo(res);
-      setIsEdit(false);
-    });
+    updateUserInfo(form)
+      .then((res) => {
+        const userInfo = JSON.stringify(res);
+        localStorage.setItem("userInfo", userInfo);
+        setUserInfo(res);
+        setIsEdit(false);
+      })
+      .catch((err) => {
+        message.error(err.message || "更新用户信息失败");
+      });
   };
 
   const handleChange: UploadProps["onChange"] = (info) => {
@@ -36,10 +48,13 @@ export default function UserInfo() {
     }
     if (info.file.status === "done") {
       // Get this url from response in real world.
-      getBase64(info.file.originFileObj as FileType, (url) => {
-        setLoading(false);
-        setImageUrl(url);
-      });
+      avatarUploadUtils.getBase64(
+        info.file.originFileObj as FileType,
+        (url) => {
+          setLoading(false);
+          setImageUrl(url);
+        }
+      );
     }
   };
 
@@ -58,7 +73,7 @@ export default function UserInfo() {
   return (
     <div className="flex justify-center pt-20 h-full">
       {!isEdit ? (
-        <div className="text-center">
+        <div className="text-center mb-4">
           <Avatar size={100} src={imageUrl} />
           <div className="text-lg mb-4 font-medium">
             用户名：{userInfo.userName}
@@ -76,15 +91,19 @@ export default function UserInfo() {
           onFinish={confirmUpdate}
           // autoComplete="off"
         >
-          <Form.Item name="avatar" getValueFromEvent={getAvatarUrl}>
+          <Form.Item
+            className="text-center"
+            name="avatar"
+            getValueFromEvent={getAvatarUrl}
+          >
             <Upload
               maxCount={1}
               name="file"
-              listType="picture-circle"
-              className="avatar-uploader overflow-hidden text-center"
+              listType="picture-card"
+              className="avatar-uploader"
               showUploadList={false}
               action="http://localhost:5000/upload/avatar"
-              beforeUpload={beforeUpload}
+              beforeUpload={avatarUploadUtils.beforeUpload}
               onChange={handleChange}
             >
               <div className="text-center">
@@ -99,7 +118,7 @@ export default function UserInfo() {
           <Form.Item<FieldType>
             label="用户名"
             name="userName"
-            rules={[{ required: true, message: "Please input your username!" }]}
+            rules={[{ required: true, message: "请输入用户名" }]}
           >
             <Input />
           </Form.Item>
