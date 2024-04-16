@@ -1,5 +1,5 @@
 import { PageInfo } from "@/common/type";
-import { Avatar, Card, Input, Pagination, message } from "antd";
+import { Avatar, Card, Input, Pagination, Tag, message } from "antd";
 import { EyeOutlined, CopyOutlined } from "@ant-design/icons";
 import { useRouter } from "next/navigation";
 import { getAllPages } from "@/request/api";
@@ -18,7 +18,7 @@ export default function ProjectList(props: PropsType) {
   const requestAllPages = (
     searchText: string = "",
     pageNum?: number,
-    limit: number = 3
+    limit: number = 10
   ) => {
     getAllPages({ searchText, pageNum, limit }).then((res: any) => {
       setPageList(res.data);
@@ -80,7 +80,18 @@ export default function ProjectList(props: PropsType) {
               }
             />
           }
-          title={pageInfo.pageName}
+          title={
+            <div className="flex justify-between">
+              <div
+                className={`${
+                  pageInfo.isPublic ? "" : "w-3/5"
+                } overflow-hidden text-ellipsis`}
+              >
+                {pageInfo.pageName}
+              </div>
+              {!pageInfo.isPublic && <Tag color="geekblue">private</Tag>}
+            </div>
+          }
           description={pageInfo.pageDescription}
         />
       </Card>
@@ -91,7 +102,7 @@ export default function ProjectList(props: PropsType) {
       <Input className="mb-2" placeholder="搜索社区项目" onChange={onChange} />
       <div className="flex flex-wrap">{projectCards}</div>
       <Pagination
-        defaultPageSize={3}
+        defaultPageSize={10}
         defaultCurrent={1}
         total={total}
         current={pageNum}

@@ -9,11 +9,17 @@ interface PropsType {}
 export default function MyProjectList(props: PropsType) {
   const router = useRouter();
   const [userPages, setUserPages] = useState<PageInfo[]>([]);
+  const [isLogin, setIsLogin] = useState(false);
 
   const requestUserPages = (value?: string) => {
-    getUserPages({ searchText: value || "" }).then((res) => {
-      setUserPages(res);
-    });
+    getUserPages({ searchText: value || "" })
+      .then((res) => {
+        setIsLogin(true);
+        setUserPages(res);
+      })
+      .catch((err) => {
+        setIsLogin(false);
+      });
   };
 
   const createPage = () => {
@@ -56,7 +62,7 @@ export default function MyProjectList(props: PropsType) {
     );
   });
 
-  return (
+  return isLogin ? (
     <div className="pt-6">
       <div className="px-7">
         <div className="my-2 flex justify-between items-center">
@@ -79,5 +85,7 @@ export default function MyProjectList(props: PropsType) {
         {projectList}
       </div>
     </div>
+  ) : (
+    <div>{/* 提示登录 */}</div>
   );
 }
