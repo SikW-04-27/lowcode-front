@@ -73,6 +73,10 @@ export default function BasePageInfoForm(props: PropsType) {
   };
 
   const confirmModify = () => {
+    if (!pageName) {
+      message.error("请输入页面名字");
+      return;
+    }
     const pageId = pageInfo?.id;
     if (!pageId) return;
     updatePageInfo(pageId, {

@@ -35,9 +35,6 @@ axios.interceptors.request.use(
  */
 axios.interceptors.response.use(
   (response) => {
-    if (response.data.errCode === 2) {
-      console.log("过期");
-    }
     return response;
   },
   (error) => {
@@ -117,15 +114,14 @@ export function patch(url: string, data = {}) {
 
 export function del(url: string, data = {}) {
   return new Promise<responseType>((resolve, reject) => {
-    axios.delete(url, data).then(
-      (response) => {
+    axios
+      .delete(url, data)
+      .then((response) => {
         resolve(response.data);
-      },
-      (err) => {
-        msag(err);
-        reject(err);
-      }
-    );
+      })
+      .catch((error) => {
+        reject(error.data);
+      });
   });
 }
 

@@ -1,15 +1,22 @@
 import { removeOnePage } from "@/request/api";
-import { Button } from "antd";
+import { Button, message } from "antd";
+import { useRouter } from "next/navigation";
 
 interface PropsType {
   pageId: number;
 }
 export default function DangerOperators(props: PropsType) {
+  const router = useRouter();
   const { pageId } = props;
   const removePage = () => {
-    removeOnePage(+pageId).then((res) => {
-      console.log(res);
-    });
+    removeOnePage(+pageId)
+      .then(() => {
+        message.success("删除成功");
+        router.push("/");
+      })
+      .catch((err) => {
+        message.error(err.message || "删除失败");
+      });
   };
   return (
     <div>
