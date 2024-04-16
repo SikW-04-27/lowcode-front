@@ -41,7 +41,7 @@ axios.interceptors.response.use(
     return response;
   },
   (error) => {
-    console.log("请求出错：", error);
+    return Promise.reject(error.response.data);
   }
 );
 
@@ -76,15 +76,15 @@ export function get(url: string, params = {}) {
 
 export function post(url: string, data: any) {
   return new Promise<responseType>((resolve, reject) => {
-    axios.post(url, data).then(
-      (response) => {
+    axios
+      .post(url, data)
+      .then((response) => {
         //关闭进度条
         resolve(response.data);
-      },
-      (err) => {
-        reject(err);
-      }
-    );
+      })
+      .catch((error) => {
+        reject(error.data);
+      });
   });
 }
 
