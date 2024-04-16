@@ -1,21 +1,11 @@
 "use client";
 import React, { useState } from "react";
-import { Button, Checkbox, Form, Input, Upload, message } from "antd";
+import { Button, Form, Input, Upload, message } from "antd";
 import { register } from "@/request/api";
 import { PlusOutlined, LoadingOutlined } from "@ant-design/icons";
 import type { GetProp, UploadProps } from "antd";
-
-const onFinish = (values: any) => {
-  console.log(values);
-  // values.avatar = "";
-  register(values).then((res) => {
-    localStorage.setItem("userInfo", JSON.stringify(res));
-  });
-};
-
-const onFinishFailed = (errorInfo: any) => {
-  console.log("Failed:", errorInfo);
-};
+import { FileType, avatarUploadUtils } from "@/common/uploadUtils";
+import { useRouter } from "next/navigation";
 
 type FieldType = {
   userName: string;
@@ -24,29 +14,25 @@ type FieldType = {
   avatar?: string;
 };
 
-type FileType = Parameters<GetProp<UploadProps, "beforeUpload">>[0];
-
-const getBase64 = (img: FileType, callback: (url: string) => void) => {
-  const reader = new FileReader();
-  reader.addEventListener("load", () => callback(reader.result as string));
-  reader.readAsDataURL(img);
-};
-
-const beforeUpload = (file: FileType) => {
-  const isJpgOrPng = file.type === "image/jpeg" || file.type === "image/png";
-  if (!isJpgOrPng) {
-    message.error("You can only upload JPG/PNG file!");
-  }
-  const isLt2M = file.size / 1024 / 1024 < 2;
-  if (!isLt2M) {
-    message.error("Image must smaller than 2MB!");
-  }
-  return isJpgOrPng && isLt2M;
-};
-
 export default function Page() {
+  const router = useRouter();
   const [loading, setLoading] = useState(false);
   const [imageUrl, setImageUrl] = useState<string>();
+
+  const onFinish = (values: any) => {
+    register(values)
+      .then((res) => {
+        message.success("注册成功，正在为您跳转到登录页...");
+        router.push("/user/login");
+      })
+      .catch((err) => {
+        message.error(err.message || "登录失败");
+      });
+  };
+
+  const onFinishFailed = () => {
+    message.error("请完善信息");
+  };
 
   const handleChange: UploadProps["onChange"] = (info) => {
     if (info.file.status === "uploading") {
@@ -55,11 +41,18 @@ export default function Page() {
     }
     if (info.file.status === "done") {
       // Get this url from response in real world.
-      getBase64(info.file.originFileObj as FileType, (url) => {
-        setLoading(false);
-        setImageUrl(url);
-      });
+      avatarUploadUtils.getBase64(
+        info.file.originFileObj as FileType,
+        (url) => {
+          setLoading(false);
+          setImageUrl(url);
+        }
+      );
     }
+  };
+
+  const toLogin = () => {
+    router.push("/user/login");
   };
 
   const uploadButton = (
@@ -85,15 +78,19 @@ export default function Page() {
         onFinishFailed={onFinishFailed}
         autoComplete="off"
       >
-        <Form.Item name="avatar" getValueFromEvent={getAvatarUrl}>
+        <Form.Item
+          className="text-center"
+          name="avatar"
+          getValueFromEvent={getAvatarUrl}
+        >
           <Upload
             maxCount={1}
             name="file"
-            listType="picture-circle"
-            className="avatar-uploader overflow-hidden"
+            listType="picture-card"
+            className="avatar-uploader"
             showUploadList={false}
             action="http://localhost:5000/upload/avatar"
-            beforeUpload={beforeUpload}
+            beforeUpload={avatarUploadUtils.beforeUpload}
             onChange={handleChange}
           >
             {imageUrl ? (
@@ -106,7 +103,7 @@ export default function Page() {
         <Form.Item<FieldType>
           label="用户名"
           name="userName"
-          rules={[{ required: true, message: "Please input your username!" }]}
+          rules={[{ required: true, message: "请输入用户名!" }]}
         >
           <Input />
         </Form.Item>
@@ -114,7 +111,7 @@ export default function Page() {
         <Form.Item<FieldType>
           label="密码"
           name="password"
-          rules={[{ required: true, message: "Please input your password!" }]}
+          rules={[{ required: true, message: "请输入密码!" }]}
         >
           <Input.Password />
         </Form.Item>
@@ -124,9 +121,17 @@ export default function Page() {
         </Form.Item>
 
         <Form.Item wrapperCol={{ offset: 8, span: 16 }}>
-          <Button type="primary" htmlType="submit">
-            登录
-          </Button>
+          <div className="flex items-center">
+            <Button type="primary" htmlType="submit">
+              注册
+            </Button>
+            <a
+              className="absolute right-0 text-center text-xs"
+              onClick={toLogin}
+            >
+              已有帐号？
+            </a>
+          </div>
         </Form.Item>
       </Form>
     </div>

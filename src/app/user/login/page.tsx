@@ -71,7 +71,7 @@ export default function Page() {
               className="absolute right-0 text-center text-xs"
               onClick={toRegister}
             >
-              已有帐号？
+              没有帐号？
             </a>
           </div>
         </Form.Item>
