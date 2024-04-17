@@ -7,21 +7,21 @@ export type ErrorPageType = "remainLogin" | "unauthorized" | "notFound";
 interface PropsType {
   type: ErrorPageType;
   size?: "small" | "large";
+  message?: string;
 }
 
 export default function ErrorPage(props: PropsType) {
-  const type = props.type;
-  const size = props.size || "small";
+  const { type, size = "small", message = "" } = props;
   const getErrorPage = () => {
     switch (type) {
       case "remainLogin": {
-        return <RemindLogin size={size} />;
+        return <RemindLogin size={size} message={message} />;
       }
       case "unauthorized": {
-        return <Unauthorized size={size} />;
+        return <Unauthorized size={size} message={message} />;
       }
       case "notFound": {
-        return <NotFound size={size} />;
+        return <NotFound size={size} message={message} />;
       }
     }
   };

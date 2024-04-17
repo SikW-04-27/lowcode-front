@@ -22,6 +22,7 @@ function Page(props: PropsType) {
   const [loading, setLoading] = useState(true);
   const [isErrorPage, setIsErrorPage] = useState(false);
   const [errorType, setErrorType] = useState<ErrorPageType>("remainLogin");
+  const [errorMessage, setErrorMessage] = useState("");
   useEffect(() => {
     getOnePage(pageId)
       .then((res: PageInfo) => {
@@ -49,6 +50,7 @@ function Page(props: PropsType) {
         } else if (err.code === errorCode.NOT_FOUND) {
           setErrorType("notFound");
         }
+        setErrorMessage(err.message);
         setIsErrorPage(true);
       })
       .finally(() => {
@@ -60,7 +62,7 @@ function Page(props: PropsType) {
       {loading ? (
         <Spin className="mt-32" />
       ) : isErrorPage ? (
-        <ErrorPage type={errorType} size="large" />
+        <ErrorPage type={errorType} size="large" message={errorMessage} />
       ) : (
         <>
           {pageInfo?.writable && <ComponentsArea pageId={pageId} />}

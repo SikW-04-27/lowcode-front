@@ -3,10 +3,11 @@ import { useRouter } from "next/navigation";
 
 interface PropsType {
   size: "small" | "large";
+  message?: string;
 }
 
 export default function RemindLogin(props: PropsType) {
-  const { size } = props;
+  const { size, message } = props;
   const height = size === "small" ? 60 : 200;
   const router = useRouter();
 
@@ -17,7 +18,7 @@ export default function RemindLogin(props: PropsType) {
     <Empty
       image="https://gw.alipayobjects.com/zos/antfincdn/ZHrcdLPrvN/empty.svg"
       imageStyle={{ height }}
-      description={<span>想了解更多？请登录</span>}
+      description={<span>{message || "想了解更多？请登录"}</span>}
     >
       <Button type="primary" onClick={toLogin}>
         登录
