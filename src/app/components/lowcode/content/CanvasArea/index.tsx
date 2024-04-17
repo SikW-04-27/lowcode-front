@@ -9,7 +9,7 @@ import { lowcodeAction } from "@/store/actionType";
 import searchComFromComList, {
   deleteComFromComList,
 } from "@/common/searchComFromComList";
-import { Button } from "antd";
+import { Button, message } from "antd";
 import { getOnePage, updatePageInfo } from "@/request/api";
 import PageInfoSetting from "@/app/components/modal/PageInfoSetting";
 import { CloudUploadOutlined, SettingOutlined } from "@ant-design/icons";
@@ -213,6 +213,7 @@ export default function Index(props: PropsType) {
         updatePageInfo(+pageId, { pageDSL: comListTarget }).then((res) => {
           // TODO: 需要更新最新的pageInfo
           console.log(res);
+          message.success("发布成功");
         });
       }
     });

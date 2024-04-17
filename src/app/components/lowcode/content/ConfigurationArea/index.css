@@ -8,11 +8,9 @@
   /* height: 90%; */
 }
 .attributeItem {
-  /* width: 200px; */
-  height: 60px;
+  margin-bottom: 20px;
   display: flex;
   align-items: center;
-  /* justify-content: space-between; */
 }
 .attributeLabel {
   min-width: 100px;
