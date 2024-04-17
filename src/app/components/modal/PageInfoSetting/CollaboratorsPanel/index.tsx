@@ -5,7 +5,7 @@ import {
   removeCollaborator,
 } from "@/request/api";
 import { debounce } from "@/utils/utils";
-import { Avatar, Button, Input, List } from "antd";
+import { Avatar, Button, Input, List, message } from "antd";
 import { useEffect, useState } from "react";
 
 interface PropsType {
@@ -45,20 +45,28 @@ export default function CollaboratorsPanel(props: PropsType) {
     removeCollaborator({
       pageId: props.pageId,
       userId,
-    }).then((res) => {
-      console.log(res);
-      searchUser(searchInput);
-    });
+    })
+      .then((res) => {
+        message.success("删除协作者成功");
+        searchUser(searchInput);
+      })
+      .catch((err) => {
+        message.error(err.message);
+      });
   };
 
   const confirmAddCollaborator = (userId: number) => {
     addCollaborator({
       pageId: props.pageId,
       userId,
-    }).then((res) => {
-      console.log(res);
-      searchUser(searchInput);
-    });
+    })
+      .then((res) => {
+        message.success("添加协作者成功");
+        searchUser(searchInput);
+      })
+      .catch((err) => {
+        message.error(err.message);
+      });
   };
 
   useEffect(() => {
@@ -86,7 +94,7 @@ export default function CollaboratorsPanel(props: PropsType) {
                     "https://api.dicebear.com/7.x/miniavs/svg?seed=2"
                   }
                 />
-                <div>{user.userName}</div>
+                <div className="ml-2">{user.userName}</div>
               </div>
               <div>
                 {user.isAuthor ? (
