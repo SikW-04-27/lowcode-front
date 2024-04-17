@@ -1,7 +1,7 @@
 import { PageInfo } from "@/common/type";
 import { getUserPages } from "@/request/api";
 import { debounce } from "@/utils/utils";
-import { Avatar, Button, Divider, Input, List } from "antd";
+import { Avatar, Button, Divider, Empty, Input, List, Skeleton } from "antd";
 import { useRouter } from "next/navigation";
 import { useEffect, useState } from "react";
 
@@ -10,6 +10,7 @@ export default function MyProjectList(props: PropsType) {
   const router = useRouter();
   const [userPages, setUserPages] = useState<PageInfo[]>([]);
   const [isLogin, setIsLogin] = useState(false);
+  const [loading, setLoading] = useState(true);
 
   const requestUserPages = (value?: string) => {
     getUserPages({ searchText: value || "" })
@@ -19,6 +20,9 @@ export default function MyProjectList(props: PropsType) {
       })
       .catch((err) => {
         setIsLogin(false);
+      })
+      .finally(() => {
+        setLoading(false);
       });
   };
 
@@ -28,6 +32,10 @@ export default function MyProjectList(props: PropsType) {
 
   const toPageDetail = (pageId: number) => {
     router.push(`lowcode/${pageId}`);
+  };
+
+  const toLogin = () => {
+    router.push("/user/login");
   };
 
   const debounceSearchUserPage = debounce(requestUserPages, 500);
@@ -62,30 +70,38 @@ export default function MyProjectList(props: PropsType) {
     );
   });
 
-  return isLogin ? (
-    <div className="pt-6">
-      <div className="px-7">
-        <div className="my-2 flex justify-between items-center">
-          <div className="font-bold ">我的项目</div>
-          <Button
-            type="primary"
-            size="small"
-            className="w-12 h-6 text-xs bg-green-600"
-            onClick={createPage}
-          >
-            新建
-          </Button>
-        </div>
-
-        <Input
-          className="mb-2"
-          placeholder="请输入项目名"
-          onChange={onChange}
-        />
-        {projectList}
+  return loading ? (
+    <div className="pt-6 px-7">
+      <Skeleton active paragraph={{ rows: 4 }} />
+    </div>
+  ) : isLogin ? (
+    <div className="pt-6 px-7">
+      <div className="my-2 flex justify-between items-center">
+        <div className="font-bold ">我的项目</div>
+        <Button
+          type="primary"
+          size="small"
+          className="w-12 h-6 text-xs bg-green-600"
+          onClick={createPage}
+        >
+          新建
+        </Button>
       </div>
+
+      <Input className="mb-2" placeholder="请输入项目名" onChange={onChange} />
+      {projectList}
     </div>
   ) : (
-    <div>{/* 提示登录 */}</div>
+    <div className="h-full flex items-center justify-center">
+      <Empty
+        image="https://gw.alipayobjects.com/zos/antfincdn/ZHrcdLPrvN/empty.svg"
+        imageStyle={{ height: 60 }}
+        description={<span>想了解更多？请登录</span>}
+      >
+        <Button type="primary" onClick={toLogin}>
+          登录
+        </Button>
+      </Empty>
+    </div>
   );
 }
