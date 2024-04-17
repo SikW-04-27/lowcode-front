@@ -28,7 +28,7 @@ export default function Index() {
       className="flex justify-between bg-white h-100"
       style={{ backgroundColor: "#001529" }}
     >
-      <span className="title">低代码平台</span>
+      <div className="title">低代码平台</div>
       <Menu
         theme="dark"
         onClick={onClick}

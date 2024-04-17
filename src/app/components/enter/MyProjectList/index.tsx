@@ -1,9 +1,10 @@
 import { PageInfo } from "@/common/type";
 import { getUserPages } from "@/request/api";
 import { debounce } from "@/utils/utils";
-import { Avatar, Button, Divider, Empty, Input, List, Skeleton } from "antd";
+import { Avatar, Button, Input, Skeleton } from "antd";
 import { useRouter } from "next/navigation";
 import { useEffect, useState } from "react";
+import ErrorPage from "../../common/ErrorPage";
 
 interface PropsType {}
 export default function MyProjectList(props: PropsType) {
@@ -32,10 +33,6 @@ export default function MyProjectList(props: PropsType) {
 
   const toPageDetail = (pageId: number) => {
     router.push(`lowcode/${pageId}`);
-  };
-
-  const toLogin = () => {
-    router.push("/user/login");
   };
 
   const debounceSearchUserPage = debounce(requestUserPages, 500);
@@ -93,15 +90,7 @@ export default function MyProjectList(props: PropsType) {
     </div>
   ) : (
     <div className="h-full flex items-center justify-center">
-      <Empty
-        image="https://gw.alipayobjects.com/zos/antfincdn/ZHrcdLPrvN/empty.svg"
-        imageStyle={{ height: 60 }}
-        description={<span>想了解更多？请登录</span>}
-      >
-        <Button type="primary" onClick={toLogin}>
-          登录
-        </Button>
-      </Empty>
+      <ErrorPage type="remainLogin" />
     </div>
   );
 }

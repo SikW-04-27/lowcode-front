@@ -59,7 +59,7 @@ export function get(url: string, params = {}) {
         resolve(response.data);
       })
       .catch((error) => {
-        reject(error);
+        reject(error.data);
       });
   });
 }
