@@ -15,6 +15,7 @@ import PageInfoSetting from "@/app/components/modal/PageInfoSetting";
 import { CloudUploadOutlined, SettingOutlined } from "@ant-design/icons";
 import { useSelector } from "react-redux";
 import DSLDiff from "@/app/components/modal/DSLDiff";
+import errorCode from "@/request/errorCode";
 
 interface Distance {
   startLeft: number | undefined;
@@ -199,24 +200,31 @@ export default function Index(props: PropsType) {
 
   const push = () => {
     // 获取当前线上是否有人修改页面
-    getOnePage(pageId).then((res: PageInfo) => {
-      const lastestPageDSL = res.pageDSL;
-      const tempLastestPageDSLStr = JSON.stringify(lastestPageDSL);
-      const originPageDSL = pageInfo?.pageDSL;
-      const originPageDSLStr = JSON.stringify(originPageDSL);
-      if (tempLastestPageDSLStr !== originPageDSLStr) {
-        // 说明线上有人更新过页面，需要检查冲突
-        setLastestPageDSLStr(JSON.stringify(lastestPageDSL, null, 2));
-        setShowDSLDiff(true);
-      } else {
-        // 说明线上没有更新过页面，可以提交
-        updatePageInfo(+pageId, { pageDSL: comListTarget }).then((res) => {
-          // TODO: 需要更新最新的pageInfo
-          console.log(res);
-          message.success("发布成功");
-        });
-      }
-    });
+    getOnePage(pageId)
+      .then((res: PageInfo) => {
+        const lastestPageDSL = res.pageDSL;
+        const tempLastestPageDSLStr = JSON.stringify(lastestPageDSL);
+        const originPageDSL = pageInfo?.pageDSL;
+        const originPageDSLStr = JSON.stringify(originPageDSL);
+        if (tempLastestPageDSLStr !== originPageDSLStr) {
+          // 说明线上有人更新过页面，需要检查冲突
+          setLastestPageDSLStr(JSON.stringify(lastestPageDSL, null, 2));
+          setShowDSLDiff(true);
+        } else {
+          // 说明线上没有更新过页面，可以提交
+          updatePageInfo(+pageId, { pageDSL: comListTarget })
+            .then((res) => {
+              dispatch({ type: lowcodeAction.updatePageInfo, value: res });
+              message.success("发布成功");
+            })
+            .catch((err) => {
+              message.error(err.message);
+            });
+        }
+      })
+      .catch((err) => {
+        message.error(err.message);
+      });
   };
 
   // 是否展示页面信息修改弹窗
